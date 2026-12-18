@@ -18,11 +18,11 @@ import { methods } from "../data/methods";
   <section class="shell content-band methods-catalog" aria-labelledby="method-list-heading">
     <h2 id="method-list-heading" class="visually-hidden">Servotab methods</h2>
     <div class="methods-usage">
-      <p><span>release 0.7.0 /</span> This catalog includes <code>incorporate</code>. Upgrade saved <code>$review-feedback</code> calls to <code>$incorporate</code>.</p>
+      <p><span>release {SITE.githubReleaseVersion} /</span> Use <code>$incorporate</code> to evaluate specified references, discussions or review feedback.</p>
       <p><span>ordinary /</span> Describe the complete outcome normally. Servotab may keep the work direct.</p>
       <p><span>explicit /</span> Use a name such as <code>$review</code> when you want precise control.</p>
     </div>
-    <p class="section-intro">Plan strategy ships in 0.7.0. The first bounded behavior comparison is complete, with broader behavioral acceptance still open. Release availability does not establish general model effectiveness.</p>
+    <p class="section-intro">A task can have a clear goal and an open implementation choice. Design calls for examples or current documentation before settling the approach. Plan arranges the work and the checks that will verify it.</p>
     <div class="methods-list">
       {methods.map((method, index) => (
         <article class="method-row">
