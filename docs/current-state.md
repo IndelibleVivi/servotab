@@ -1,6 +1,16 @@
 # Servotab release state
 
-## 0.7.1 release preparation (2026-12-18)
+## Current release — 0.7.1 (2026-12-18)
+
+[Servotab 0.7.1](https://github.com/IndelibleVivi/servotab/releases/tag/v0.7.1)
+became GitHub Latest on December 18 at 05:58 UTC. The tag resolves to
+[`bba2441`](https://github.com/IndelibleVivi/servotab/commit/bba244150462e71de957c48e6a04bc6c89f6a7f0),
+the merge of [PR #58](https://github.com/IndelibleVivi/servotab/pull/58).
+All seven jobs passed in [main CI](https://github.com/IndelibleVivi/servotab/actions/runs/50235938754).
+The local build, CI artifact, draft and public downloads matched for both ZIPs,
+`SHA256SUMS` and `release-receipt.json`. The plugin ZIP contains 70 files
+and is 336,588 bytes. Its SHA-256 is
+`87b1665a36c77c9beee233ad39b88838b4ad5a592957329b7b9b81a71ca0e390`.
 
 The [0.7.1 source](releases/0.7.1.md) covers local engineering work outside Git.
 The compact router sends material decisions to Design and specified references to
@@ -10,9 +20,14 @@ manifest and checks both projections for drift. The source includes 31 cases, 27
 with human-review requirements, 70 activation seeds and 20 adversarial controls.
 Host selection and the effect of this revision on external discovery remain unverified.
 
-GitHub Latest and the [public Directory listing](https://chatgpt.com/plugins/plugins_6a952d7c729c819196646fda7ec9ad94)
-both show `0.7.0`. On December 18 the logged-out listing showed all thirteen skills,
-including Incorporate and Worktree. The listing exposes no package digest.
+The source checks passed with 98 Python tests and a public audit of 445 files.
+Field Lab checked 31 fixtures with zero target-agent calls. The earlier open-task
+comparison below missed external discovery. Cross-host activation, full Plan
+behavioral acceptance and receipt-bound Incorporate semantic review remain open.
+
+The [public Directory listing](https://chatgpt.com/plugins/plugins_6a952d7c729c819196646fda7ec9ad94)
+showed `0.7.0` and all thirteen skills on December 18. The website source now
+selects `v0.7.1` for GitHub installation and all twelve method links.
 
 ## Router tightening and single-skill host sync candidate (2026-12-18)
 
@@ -40,10 +55,10 @@ Canonical changes are in `scripts/build_skills.py` and `methods/design.md`; the 
 
 A separately authorized [four-run source-catalog comparison](https://github.com/IndelibleVivi/soundings/blob/main/docs/dogfood-0.4.0.md) used one configured dsf/ACP model and harness, an open task and a settled small change. Both small repairs stayed direct and both open-task artifacts functioned in a bounded coordinator browser check. The candidate read the revised router, Design and Explore guidance but still implemented its open-task direction without external discovery. That criterion failed; no behavior improvement or independent contribution by either package is established. No installation, activation, new release, directory update, or deployment is established by the source change.
 
-## Current release: 0.7.0 (published 2026-10-14)
+## Previous release — 0.7.0 (2026-10-14)
 
 [Servotab 0.7.0](https://github.com/IndelibleVivi/servotab/releases/tag/v0.7.0)
-is the public Latest, non-prerelease GitHub release. [PR #54](https://github.com/IndelibleVivi/servotab/pull/54)
+became GitHub Latest on October 14. [PR #54](https://github.com/IndelibleVivi/servotab/pull/54)
 merged Plan strategy, comparative Design/Debug judgments and Incorporate as
 `0c79fac18628f97a5b22db932e69f7aa3859b373`; tag `v0.7.0` resolves exactly to
 that commit and tree `ce8d088368ab760dfef52ea193284e9618244843`.

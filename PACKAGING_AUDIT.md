@@ -1,10 +1,10 @@
-# Packaging audit — Servotab 0.7.1 release candidate
+# Packaging audit — Servotab 0.7.1
 
-Maintainer release-preparation audit. This defines checked source/package properties and their limits; it is not an independent security certification, directory approval, deployment receipt, or target-model effectiveness result. Exact CI and release identities are recorded by their run and `release-receipt.json`, not inferred from this filename.
+This maintainer audit covers source and package consistency. The CI run and `release-receipt.json` identify the exact revision. Live behavior and publication records appear in [current state](docs/current-state.md).
 
 ## Identity and ownership
 
-Product/plugin `servotab`; source version `0.7.1`; `VERSION`, both plugin manifests, and `PACK_MANIFEST.json` identify `0.7.1`; publisher and maintainer `Yifei Fang`; public creator credit `Faye & Cove`. The repository marketplace is `personal`, selecting `servotab@personal` from `plugins/servotab`. The candidate contains 70 manifest-owned files: one portable root manifest, one generated compatibility manifest, two rights files, two curated assets, 13 skill bodies, 13 metadata files, 26 skill icons, and 12 router references. The exact release payload will be bound by its clean-commit receipt; older published releases retain their immutable artifacts.
+`VERSION`, both plugin manifests and `PACK_MANIFEST.json` identify `servotab` version `0.7.1`. The publisher and maintainer is Yifei Fang, with public creator credit to Faye & Cove. The `personal` marketplace selects `servotab@personal` from `plugins/servotab`. The 70 files comprise one portable manifest, one generated compatibility manifest, two rights files, two curated assets, 13 skill bodies, 13 metadata files, 26 skill icons and 12 router references.
 
 `methods/*.md` owns method bodies, `skill_catalog.py` owns metadata/icon routing, `build_skills.py` owns the router and generation rules, and root `assets/` owns icon bytes. Generated files and `PACK_MANIFEST.json` are projections. The sole implicit-eligible skill is `servotab`; all twelve method leaves remain explicit-only. No hook, MCP server, hidden runtime, global instruction file, telemetry, or account is added to the package.
 
@@ -14,7 +14,7 @@ The current gate verifies canonical LF source/generated text, exact binary bytes
 
 SVGs are parsed as XML with a real SVG namespace root and a narrow passive-geometry/paint allowlist. The observed upload scanner requires a viewBox of at least 48 × 48 even when explicit dimensions are larger. Non-finite dimensions, malformed XML, event attributes, external resources, and declarations are rejected. This does not claim to validate every aspect of SVG rendering.
 
-Pillow verifies PNG structure and decodes image pixels. Exact dimensions, source 8-bit RGBA, one frame, bounded size, and complete termination are required. Skill icons are 400 × 400; the release builder also checks the 512 × 512 composer and 1024 × 1024 logo. Pillow and PyYAML are pinned maintainer-only dependencies, absent from the skill payload. No icon geometry or raster image changes are part of the 0.7.1 release candidate.
+Pillow checks PNG structure, pixel decoding, dimensions, 8-bit RGBA source, a single frame, bounded size and complete termination. Skill icons are 400 × 400. The release builder checks the 512 × 512 composer icon and 1024 × 1024 logo. Only the maintainer tools require Pillow and PyYAML.
 
 Regressions cover the previously accepted malformed SVG/PNG inputs, metadata ambiguity, package expansion, generator writes through symlinks, archive reproducibility, dirty/staged/untracked source, output tampering, exact payload membership, and invalid portable source that must fail before the compatibility manifest is written. Public behavior fixtures retain the existing-normalizer and false-green publication controls, add discussion-intake coverage, exercise cross-boundary diagnosis, missing native-host conditions, and information-bearing diagnostic progress, and include the archive-retention boundary with a rejection control for a premature retention policy. Their baselines and expected repairs are checked independently where executable; these are fixture controls, not model runs.
 
@@ -45,7 +45,7 @@ The plugin ZIP contains only `servotab/` and the exact manifest payload; the sou
 
 The builder reads a clean Git commit, refuses unsafe/nonregular archived members and refuses output overwrites. It does not create a tag, GitHub release, directory submission, installation, or deployment. Final release and host acceptance follow [Releasing](docs/releasing.md) and [current state](docs/current-state.md). Standalone Field Lab and real target-model outcomes remain separate observations; unrun checks must not be described as passed.
 
-At this preparation state, the latest published GitHub release and the observed public Directory listing are `0.7.0`. No `0.7.1` tag, archive, receipt, directory update, or deployment exists.
+The [0.7.1 release](https://github.com/IndelibleVivi/servotab/releases/tag/v0.7.1) binds all four artifacts to merge commit `bba244150462e71de957c48e6a04bc6c89f6a7f0`. Local, CI, draft and public copies matched byte for byte.
 
 ## Retained history and rights
 

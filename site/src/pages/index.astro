@@ -95,12 +95,10 @@ import { methods } from "../data/methods";
       <div>
         <h2 id="methods-preview-heading">A small method, placed precisely.</h2>
         <p>
-          Servotab’s method set spans design, execution, debugging,
-          review, verification, isolation, delegation, and closure. The router
-          chooses depth proportionately; explicit method names remain available
-          when a person wants precise control. Release <code>0.7.0</code> includes
-          <code>incorporate</code> and Plan strategy; tagged installation
-          examples select that published GitHub release.
+          In GitHub release <code>{SITE.githubReleaseVersion}</code>, the router covers
+          local scripts, startup hooks and services outside Git. Ask it to diagnose a
+          failing hook in your own words, or use <code>$debug</code> to choose a
+          method directly.
         </p>
         <div class="method-line" aria-label="Servotab methods">
           {methods.map((method) => <span>{method.name}</span>)}
@@ -113,10 +111,10 @@ import { methods } from "../data/methods";
       <span>GitHub release / {SITE.githubReleaseVersion}</span>
       <p>
         <strong>Servotab {SITE.directoryVersion} is live in the OpenAI Plugins Directory.</strong>{" "}
-        The public listing includes the complete thirteen-skill inventory, with Incorporate and
-        Worktree. GitHub {SITE.githubReleaseVersion} is the current tagged source release and artifact
-        receipt; the directory listing does not expose package bytes. <a href={PROJECT_LINKS.pluginDirectory}>Open listing</a>
-        {" · "}<a href={`${PROJECT_LINKS.source}/releases`}>GitHub releases</a>
+        The listing includes all thirteen skills, including Incorporate and Worktree.
+        For {SITE.githubReleaseVersion}, use the tagged source installation.{" "}
+        <a href={PROJECT_LINKS.pluginDirectory}>Open listing</a>
+        {" · "}<a href={`${PROJECT_LINKS.source}/releases/tag/v${SITE.githubReleaseVersion}`}>GitHub release</a>
         {" · "}<a href="/docs/#get-started-heading">Source install</a>
         {" · "}<a href={repoFile("CHANGELOG.md")}>Changelog</a>
       </p>

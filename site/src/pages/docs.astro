@@ -22,10 +22,8 @@ import { PROJECT_LINKS, RELATED_PROJECTS, repoFile, SITE } from "../config";
         <p>
           Servotab <code>{SITE.directoryVersion}</code> is publicly available in the official OpenAI Plugins Directory.{" "}
           <a href={PROJECT_LINKS.pluginDirectory}>Open the Servotab listing</a> to add the
-          published plugin. The repository route below installs the separately receipted tagged
-          {" "}<code>{SITE.githubReleaseVersion}</code> source release for inspection or maintainer testing.
-          The directory and GitHub versions are recorded separately, and the public listing does
-          not expose an archive digest.
+          published plugin. For the GitHub release <code>{SITE.githubReleaseVersion}</code>,
+          install from the tagged checkout below.
         </p>
 
         <div class="quickstart-grid">
@@ -71,10 +69,11 @@ codex plugin add servotab@personal`}</code></pre>
           when you want precise control; the twelve method leaves are not implicit workflows.
         </p>
         <p>
-          The current source candidate explicitly covers work on local scripts,
-          configuration, hooks, automation, and services outside a repository.
-          The install commands above use the tagged GitHub release. See the{" "}
-          <a href={repoFile("README.md")}>source README</a> for candidate usage and evidence.
+          The tagged release covers local scripts, configuration, hooks, automation
+          and services outside a repository. On hosts that discover skill folders, follow
+          the{" "}
+          <a href={`${repoFile("README.md", SITE.methodContractsRef)}#single-skill-layout-for-file-based-hosts`}>single-skill instructions</a>{" "}
+          to copy one router with all twelve references.
         </p>
 
         <h3>A skills-only product boundary.</h3>
@@ -113,10 +112,9 @@ codex plugin add servotab@personal`}</code></pre>
           </article>
         </div>
         <p class="section-intro">
-          Release 0.7.0 adds ongoing Plan strategy and durable task continuity:
-          keep settled goals, arrange effort and evidence, and reconcile the same record on resumption.
-          It does not require a separate host Plan Mode. Published installation examples select
-          this GitHub release; source guidance is not a live behavior guarantee.
+          For example, a request can include a new empty-state message and a 90-day
+          expiry rule. Update the message now. Before applying the rule to older notes,
+          decide whether existing users need time to export them.
         </p>
       </div>
     </div>
@@ -238,26 +236,20 @@ codex plugin add servotab@personal`}</code></pre>
       <div class="content-prose">
         <h2 id="availability-heading">Verified to the boundary we can prove.</h2>
         <p>
-          The source checkout reports <code>{SITE.version}</code> and includes
-          the released <code>incorporate</code> method. It is generated from canonical
-          method and icon sources into an exact 70-file plugin package. Repository checks cover
-          source/generated sync, skill validation, manifest freshness, package self-tests,
-          public-tree audit, Python compilation, website motion behavior, and the production
-          build. Those gates establish source and package consistency plus the checked UI
-          behavior; they do not prove behavior on every machine or publication of the same
-          version in the directory. Directory publication is tracked separately from repository checks.
+          The source checkout reports <code>{SITE.version}</code>. Its generator builds the
+          skills and derives the Codex compatibility manifest from the portable package
+          metadata. The{" "}
+          <a href={`${PROJECT_LINKS.source}/releases/tag/v${SITE.githubReleaseVersion}`}>GitHub release</a>{" "}
+          includes the 70-file plugin ZIP, source ZIP, checksums and a receipt identifying
+          the exact source revision.
         </p>
         <p>
           The <a href={PROJECT_LINKS.pluginDirectory}>official Servotab listing</a> publishes
           version <code>{SITE.directoryVersion}</code>, developer <code>Yifei Fang</code>, and
-          all thirteen Servotab skills, including <code>Incorporate</code> and <code>Worktree</code>. GitHub release{" "}
-          <code>{SITE.githubReleaseVersion}</code> is the current source install target. It adds
-          Plan strategy, comparative judgments and Incorporate across a thirty-case
-          source pack; its deterministic fixtures do not establish live model behavior. The listing does not expose
-          package bytes, so directory publication does not prove byte identity with the GitHub asset.
-          GitHub release availability is recorded on the repository Releases page.
-          The same repository preserves earlier Softpowers commits, release records,
-          licensing history, and provenance without relabelling those historical versions.
+          all thirteen skills, including <code>Incorporate</code> and <code>Worktree</code>.
+          The GitHub <code>{SITE.githubReleaseVersion}</code> source pack has 31 cases,
+          including 27 with human review requirements. Fixture checks cover the archive
+          example above. Live routing and external discovery still need testing.
         </p>
         <p class="evidence-link">
           <a href={PROJECT_LINKS.pluginDirectory}>Official listing</a>{" · "}

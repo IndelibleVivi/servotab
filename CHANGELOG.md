@@ -1,8 +1,8 @@
 # Changelog
 
-## 0.7.1 — release preparation, 2026-12-18
+## 0.7.1 — published 2026-12-18
 
-During preparation, the GitHub release and the observed public Directory listing both showed `0.7.0`. The [0.7.1 package](docs/releases/0.7.1.md) has one implicit router, twelve explicit methods and 70 files.
+[GitHub published 0.7.1](https://github.com/IndelibleVivi/servotab/releases/tag/v0.7.1) from `bba2441` with one implicit router, twelve explicit methods and 70 files. See the [release notes](docs/releases/0.7.1.md).
 
 - Broaden the router's stated engineering scope to code, small scripts, configuration, hooks, automation, and services inside or outside repositories. Clear local changes stay direct, and routine computer use, standalone explanations, conversation, and memory content edits stay outside the entry.
 - Restore router guidance for substantial open choices, including implementation. Before a product, interaction, visual, architecture, implementation, or unfamiliar platform choice hardens, inspect relevant external references, maintained implementations, or current official documentation. `design` keeps the detailed decision-development path, and Soundings remains optional.

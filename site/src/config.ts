@@ -6,9 +6,9 @@ export const SITE = {
   origin: "https://servotab.com",
   version: pluginManifest.version,
   // Bind the catalog to the immutable release containing its contracts.
-  methodContractsRef: "v0.7.0",
+  methodContractsRef: "v0.7.1",
   // Observed public surfaces; advance each only after its own readback.
-  githubReleaseVersion: "0.7.0",
+  githubReleaseVersion: "0.7.1",
   directoryVersion: "0.7.0",
   description:
     "A Codex plugin for planning, implementation, debugging, code review, and verification. Keep clear changes direct and match engineering methods to the work.",

@@ -9,13 +9,11 @@ Servotab is an independent, community-maintained engineering-method plugin for C
 
 > Method as exponent, not machinery.
 
-Latest GitHub release: **[`0.7.0`](https://github.com/IndelibleVivi/servotab/releases/tag/v0.7.0)**, bringing Plan strategy, durable task continuity, comparative Design/Debug judgments and Incorporate into one release. The package remains one implicit router, twelve explicit leaves and 70 files, with no added runtime machinery. See the [0.7.0 release notes](docs/releases/0.7.0.md). The tagged release and its receipt establish exact source and package identity; they do not establish installation, website deployment, directory update, or improved live model behavior.
+**[GitHub release 0.7.1](https://github.com/IndelibleVivi/servotab/releases/tag/v0.7.1)** covers engineering tasks outside Git, including local scripts, configuration, startup hooks, automation and services. A clear edit can proceed while a separate decision stays open. See the [release notes](docs/releases/0.7.1.md).
 
-The owner-confirmed [OpenAI Plugins Directory listing](https://chatgpt.com/plugins/plugins_6a952d7c729c819196646fda7ec9ad94) publishes version `0.7.0`, developer `Yifei Fang`, and all thirteen Servotab skills, including `Incorporate` and `Worktree`. GitHub release tags and Directory publication remain separate states, and the listing exposes no package digest. See [current state](docs/current-state.md) for evidence and limits.
+The [OpenAI Plugins Directory](https://chatgpt.com/plugins/plugins_6a952d7c729c819196646fda7ec9ad94) lists **0.7.0** by Yifei Fang with all thirteen skills. Use the tagged source below for 0.7.1. See [current state](docs/current-state.md) for publication records.
 
-**Upgrade to 0.7.0:** change explicit `$review-feedback` calls and saved method-path references to `$incorporate`. No compatibility alias ships; technical review verification and shared-contract correction remain within Incorporate. Older tagged archives and the separately observed directory payload retain their published method sets.
-
-**[0.7.1 release candidate](docs/releases/0.7.1.md)** covers engineering tasks outside Git, including local scripts, configuration, hooks, automation and services. For a request that mixes a small edit with an open decision, the router calls for progress on the edit while the decision is resolved. Specified references and feedback go to `incorporate`.
+**Upgrading from before 0.7.0?** Replace `$review-feedback` calls and saved method paths with `$incorporate`. This method handles specified references, discussions and technical review feedback.
 
 ## What Servotab changes
 
@@ -34,16 +32,16 @@ The [Incorporate](methods/incorporate.md) method carries specified discussions, 
 
 Release `0.6.5` develops that same complete-outcome thesis at execution time. Cross-component plans identify an early path through the real entry point and material state boundary; execution connects and observes that path before multiplying peer features, preserving risk-appropriate red-green work and the full accepted scope; and a confirmed review correction follows the shared contract to affected consumers while protecting legitimate exceptions and explicit write limits. When several methods participate, the goal, plan, responsibility owner, evidence, and remaining scope stay continuous instead of restarting the commission. The new `feedback-correction-radius` canary separates visible regression checks from an independent complete-contract oracle and semantic review; these checks do not establish improved target-model behavior.
 
-The pending `0.7.1` router asks for relevant external references or current documentation before a substantial product, interaction, visual, architecture, or implementation choice hardens. Clear changes stay direct, and Soundings can help when available without becoming a dependency.
+For substantial open decisions about product behavior, interaction, visuals, architecture or implementation, the router asks for relevant examples or current documentation. It can use Soundings when available. Routine file organization, conversation and edits to memory content stay outside the engineering workflow.
 
 ## Install
 
 Open the [official Servotab listing](https://chatgpt.com/plugins/plugins_6a952d7c729c819196646fda7ec9ad94) in ChatGPT to add the publicly available plugin.
 
-For source inspection or maintainer testing, install the tagged 0.7.0 package from a public checkout:
+To inspect or install the tagged 0.7.1 package through the repository marketplace, run the following commands in a terminal.
 
 ```bash
-git clone --branch v0.7.0 --depth 1 https://github.com/IndelibleVivi/servotab.git
+git clone --branch v0.7.1 --depth 1 https://github.com/IndelibleVivi/servotab.git
 cd servotab
 codex plugin marketplace add .
 codex plugin add servotab@personal
@@ -57,10 +55,10 @@ Open a fresh Codex task or process after installation so skill discovery is rebu
 codex plugin list --marketplace personal
 ```
 
-For a checkout whose `VERSION` is `0.7.0`, the receipt should contain:
+For the `0.7.1` checkout, look for this entry in the output.
 
 ```text
-servotab@personal  installed, enabled  0.7.0
+servotab@personal  installed, enabled  0.7.1
 ```
 
 For a machine-readable discovery check on a system with `jq` and `rg`:
@@ -77,11 +75,11 @@ The command must return a skill entry named `servotab:servotab` from the install
 
 On 2026-08-31, the `0.4.0-rc1` source-checkout marketplace route, installed/enabled package receipt, and fresh-process router discovery were verified on macOS with `codex-cli 0.147.0`. On 2026-09-05, the current maintainer machine installed the `0.6.0` source candidate with an exact 69-file source/cache match and observed `servotab:servotab` in fresh-process prompt input. On 2026-09-06, that machine refreshed `servotab@personal` from the clean 0.6.1 release source and verified installed/enabled version 0.6.1, an exact 69-file source/cache match with no symlinks, and fresh-process `servotab:servotab` discovery. These are bounded compatibility and discovery receipts for the named payloads on the inspected machine; they are not a guessed minimum-version guarantee, proof of implicit use or model effectiveness, or a claim about every Codex client.
 
-This source-checkout route is distinct from the officially published directory payload: both the tagged GitHub release and the published directory listing are at `0.7.0`, recorded as separate surfaces. Neither observation proves the other, and no local installation of the directory package is claimed here. The public listing does not expose an archive digest, so the directory payload is not claimed to be byte-identical to either GitHub asset. The source route replaces the retired root `skills/` installer and the old `install.sh` / `uninstall.sh` flow. If another machine still has a manifest-owned Softpowers `0.3.0-rc5` or earlier global layer, follow the [migration guide](docs/migration-from-softpowers.md). Do not manually delete legacy directories based on the maintainer machine's completed retirement receipt.
+The public Directory displays a version and skill inventory. Verify your installed copy with the commands above. For a manifest-owned Softpowers `0.3.0-rc5` or earlier global layer, follow the [migration guide](docs/migration-from-softpowers.md) before retiring any files.
 
 ### Single-skill layout for file-based hosts
 
-For a host that discovers skill folders, use the generated `servotab` router. The pending `0.7.1` source provides the expanded routing described above. The folder layout is verified from source. Host discovery and invocation outside Codex have yet to be verified on a running client.
+For a host that discovers skill folders, use the generated `servotab` router from `v0.7.1`. The folder layout has been checked against the release files. Discovery and invocation outside Codex still need testing on a running client.
 
 1. Copy `SKILL.md` and the entire `references/` directory from `plugins/servotab/skills/servotab/` into a `servotab/` skill folder. Include `LICENSE` and `NOTICE.md` from `plugins/servotab/` at the same revision. This provides one entry point and all twelve methods. The router follows the router-side paths in the references.
 2. Place that single directory where the host discovers skills. If you already sync the whole Servotab skill tree, select only this router layout in the sync. In local Claude Code, use `.claude/skills/servotab/` for a project or `~/.claude/skills/servotab/` for personal use. Confirm `/servotab` appears in the host's skill menu. [Claude Code skills documentation](https://code.claude.com/docs/en/skills).
@@ -140,7 +138,7 @@ Calling `$worktree` does not request a new checkout. Parking can remove an inact
 
 ## Method set
 
-Release `0.7.0` contains thirteen skills: one implicit router and twelve explicit leaves. `incorporate` takes the former `review-feedback` slot; it does not add a thirteenth leaf. The pending `0.7.1` release candidate keeps the same thirteen skills and 70-file topology. Published release artifacts retain the method set recorded for their exact tags.
+Servotab `0.7.1` contains one implicit router and twelve explicit methods. These thirteen skills use the same names as `0.7.0`.
 
 | Skill | Activation | Purpose |
 |---|---|---|
@@ -195,11 +193,9 @@ Other surfaces have separate jobs:
 
 ## Evidence and claim boundaries
 
-The tagged 0.7.0 release contains exactly 70 manifest-owned package files with one implicit router and twelve explicit-only leaves. It retains the portable root manifest, Windows-safe text identity, responsibility routing, workspace lifecycle and connected execution guarantees from earlier releases, then adds Plan strategy, comparative Design/Debug judgments and Incorporate. Its source pack contains thirty cases; twenty-six require semantic review, with sixty-three activation seeds and nineteen adversarial controls. Deterministic fixtures and repository tests do not establish live model behavior.
+The `v0.7.1` receipt binds the 70-file plugin to its source revision. The local build, main CI artifact, draft and public downloads matched byte for byte. The Directory lists its own version and provides no package digest.
 
-The 0.7.0 release receipt and public asset readback prove source and package consistency for the tagged revision under the observed checks. They do not prove behavior on every machine, website deployment, installation, activation, or owner acceptance on those separate surfaces. The published official directory listing is at `0.7.0`, which establishes public availability of that listing surface only; it does not expose package bytes, prove local installation, or establish live model effectiveness. Exact checks and remaining behavioral evidence are recorded in the release notes and current state.
-
-The 0.7.1 release candidate has 31 cases, 27 with non-empty semantic-review requirements, 70 activation seeds, and 20 adversarial controls. `archive-retention-boundary` pairs a direct copy edit with one unresolved decision about existing archived notes. Its deterministic checks require the exact copy change and reject a premature retention policy. Semantic review keeps the progress and retention trade-off separate from those file checks. A four-run source-catalog comparison did not show the earlier open-choice text producing external discovery, so 0.7.1 claims no live behavior improvement.
+The 0.7.1 source pack contains 31 cases, 27 requiring human review, 70 activation prompts and 20 adversarial controls. `archive-retention-boundary` checks that a copy edit lands while the retention policy for existing notes stays open. An earlier four-run comparison missed external discovery on an open task. Live routing and discovery with this revision still need testing.
 
 Maintainers with the standalone `fieldlab` CLI may inspect the source-owned subject pack without invoking a target model:
 
@@ -209,10 +205,8 @@ fieldlab selftest fieldlab-pack.json
 fieldlab list fieldlab-pack.json
 ```
 
-The source pack retains the original twelve controls and three Plan controls, with
-four new incorporation controls. See the [field evidence pack](evals/README.md) for the two
-new cases and the existing cases whose method trace paths moved to `incorporate`.
-All cases have
+The [field evidence pack](evals/README.md) has twelve original controls, three
+for Plan, four for Incorporate and one for archive retention. All cases have
 deterministic fixture checks, but those checks do not execute a target model or
 close declared semantic-review requirements. Positive delegation cannot be
 asserted by the trace ceiling (`max_subagent_events`), so its canary pairs a
@@ -239,7 +233,7 @@ automatically.
 
 ## Release artifacts
 
-The published [Servotab 0.7.0 GitHub Release](https://github.com/IndelibleVivi/servotab/releases/tag/v0.7.0) provides `servotab-0.7.0-source.zip` for the repository marketplace route and `servotab-0.7.0-plugin.zip` with the 70-file plugin payload for an owner-controlled directory upload. Earlier release assets remain immutable historical artifacts. Neither archive installs dependencies or changes a host automatically.
+The [Servotab 0.7.1 GitHub release](https://github.com/IndelibleVivi/servotab/releases/tag/v0.7.1) provides `servotab-0.7.1-source.zip` for the repository marketplace and `servotab-0.7.1-plugin.zip` for the 70-file plugin payload. Installation and Directory updates are separate steps.
 
 `release-receipt.json` binds both archives to one source commit/tree and the package manifest. `SHA256SUMS` covers both ZIPs and the receipt. Checksums establish consistency, not publisher authentication. Verify the release source and GitHub provenance as well. Maintainer preparation and draft/publish steps are in [Releasing](docs/releasing.md).
 
