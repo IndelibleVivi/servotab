@@ -36,7 +36,7 @@ fieldlab review /path/to/study/fieldlab.json \
 
 Against that merged-source CLI, synthetic receipts for the then-current nine
 human-required cases produced review records accepted by the Servotab checker,
-with zero target-agent invocations. The current source candidate has twenty-seven
+with zero target-agent invocations. The 0.7.1 source pack has twenty-seven
 human-required cases out of thirty-one, seventy activation seeds, and twenty
 adversarial controls; the original twelve controls are preserved unchanged. Its four delegation canaries use the same
 declared mechanics. One `delegate-bounded-investigation` attempt now has an independent

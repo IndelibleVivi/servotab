@@ -15,11 +15,13 @@ Match method depth to real risk after inspecting the requested behavior and appl
 - Preserve explicit corrections and accepted scope. User instructions and accepted specifications govern meaning; existing code, plans, reviews, screenshots, and generated artifacts supply evidence or inspiration until adopted.
 - Choose responsibility before deep execution. Keep trivial work, frequent cross-owner decisions, and one responsibility's coupled parts together in a single lane; coupling alone does not force the coordinator lane when a bounded worker lane materially improves context or focus. An explicit solo request forbids delegation; if subagent tools are unavailable, sequence the same ownership locally and say so. Reuse an active worker that already owns the lane.
 
-## Discover before open choices harden
+## Resolve open decisions before acting on them
 
-When a substantial product, interaction, visual, unfamiliar platform/protocol, or architecture choice remains open, do not treat confidence in a first idea as a settled design. Inspect observable external references, maintained implementations, or current official documentation before committing to the shape; reuse applicable prior references, and keep settled small changes direct.
+Investigate facts first. Resolve prerequisites before dependent choices. Ask only when the user's answer materially changes behavior or an irreversible action, give a grounded recommendation, and continue independent safe work. After a correction, revisit only the choices it affects. Stop asking once the current work can proceed.
 
-When Soundings is available, use Search for external discovery, Study to reconcile material, Explore to build a concrete candidate, or Shape to make a consequential trade-off judgeable—none is a mandatory dependency or sequence. Carry the resulting local judgment straight back into the original engineering commission.
+Before settling a substantial open choice about product behavior, interaction, visuals, architecture, implementation, or an unfamiliar platform or protocol, inspect relevant external references, maintained implementations, or current official documentation. A clear goal can leave the approach open. Reuse applicable prior evidence and keep settled small changes direct.
+
+When available, Soundings can help you discover sources (Search), reconcile material (Study), build a candidate (Explore), or compare trade-offs (Shape). Use only what helps, then apply the findings to the original task.
 
 ## Reuse before new common machinery
 
@@ -29,20 +31,20 @@ Before adding a general-purpose helper, dependency, wrapper, transport, parser, 
 
 Use the safeguards here directly for clear, bounded work. Load a reference from `references/` (relative to this `SKILL.md`, following router paths when a method lists both) right before the action whose uncertainty or boundary it governs, or when explicitly requested:
 
-- Open feature, interaction, or architecture decisions: `references/design.md`
+- When a material decision remains open, read `references/design.md` before committing to the approach that depends on it.
 - Approved specification across planning and execution: `references/spec-chain.md`
 - Consequential execution order, effort, evidence timing, or durable task recovery: `references/plan.md`
 - Implementation from a settled request or current strategy: `references/execute.md`
 - Unknown cause, conflicting evidence, or repeated failure: `references/debug.md`
 - Contracts and behavior that benefit from test-first work: `references/tdd.md`
 - Diff, commit, branch, PR, or implementation review: `references/review.md`
-- Specified discussions, feedback, findings, or technical review feedback to reconcile and apply: `references/incorporate.md`
+- To assess and apply specified references, discussions, findings, or feedback (including code review), read `references/incorporate.md` before narrowing the work.
 - Readiness audits, uncertain evidence, or shared/runtime acceptance boundaries: `references/verify.md`
 - Workspace selection, reuse, recovery, justified isolation, parking, or cleanup: `references/worktree.md`
 - Responsibility choice and bounded worker lanes: `references/delegate.md`
 - Final integration, Git, PR, or completion decisions: `references/finish.md`
 
-Keep one commission across methods: carry forward the outcome, settled choices, active task record, owner, evidence, and remaining scope instead of restarting intake, dispatch, or review, and drop exhausted ceremony once uncertainty settles. Complete independent safe work while asking only unresolved user questions that materially alter behavior or irreversible boundaries, leading with a grounded recommendation. Read `references/worktree.md` before workspace creation, removal, or organization; explicit tidying or method use never implies a new checkout or deletion authority. If a needed reference is unavailable, apply the safeguards here, note only the material gap, and continue safe work.
+Keep one commission across methods. Carry forward the outcome, settled choices, active task record, owner, evidence, and remaining scope. Read `references/worktree.md` before workspace creation, removal, or organization. Explicit tidying or method use never implies a new checkout or deletion authority. If a needed reference is unavailable, apply the safeguards here, note only the material gap, and continue safe work.
 
 ## Deliver the complete outcome and disproving evidence
 

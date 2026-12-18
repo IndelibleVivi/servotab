@@ -15,6 +15,8 @@ Servotab 是一个 independent、community-maintained 的 Codex engineering plug
 
 **升级到 0.7.0：** 把旧的显式 `$review-feedback` 调用与保存的 method-path references 改为 `$incorporate`。新包不提供 compatibility alias；技术 review 核实与 shared-contract correction 继续保留在 Incorporate 内。旧 tagged archives 与另行观察的 Directory payload 保留各自发布时的 method set。
 
+**[0.7.1 候选版](docs/releases/0.7.1.md)** 把工程入口扩展到 Git 仓库外的脚本、配置、启动钩子、自动化和服务。一项请求里既有明确的小改，又有待定的决策时，可以先完成独立的小改。指定的参考资料与反馈交给 `incorporate` 处理。
+
 ## 它做什么
 
 Servotab 保持四个稳定承诺：
@@ -32,9 +34,7 @@ Servotab 保持四个稳定承诺：
 
 Release `0.6.5` 把同一条 complete-outcome 主线继续推进到执行阶段：跨组件计划先识别穿过真实 entry point 与关键 state boundary 的早期路径；执行在批量扩展 peer features 前先接通并观察它，同时保留 risk-appropriate red-green 工作与完整 accepted scope；已经核实的 review correction 会沿共享 contract 到达受影响的 consumers，同时保护合法例外与明确写入限制。多个 methods 共同参与时，goal、plan、responsibility owner、evidence 与 remaining scope 延续在同一项工作里，而不是重新开场。新增的 `feedback-correction-radius` canary 分开 visible regression、独立 complete-contract oracle 与 semantic review；这些检查不证明 target model 已改善。
 
-当前源码的 router 明确覆盖代码、本机脚本、配置、hooks、自动化和服务，包括 Git 仓库之外的小改。读到入口后，清楚的小改直接做，遇到值得进一步判断的风险或不确定性再读对应 method。日常电脑操作、独立解释、闲聊和记忆内容维护仍走各自的流程。
-
-当前源码也在重要的产品、交互、视觉、架构或实现选择仍开放时，要求在大量投入前主动接触外部可能性。已有适用参考可以复用，明确小修保持直接。Soundings 可按需参与，任务负责人继续把发现落实到原工程委托。这些是 tagged release 之后的更新，验证和可用状态见 [current state](docs/current-state.md)。
+待发布的 `0.7.1` router 在重大产品、交互、视觉、架构或实现选择定型前，要求先查相关外部参考或当前文档。清楚的小改保持直接，Soundings 可在可用时参与，不成为依赖。
 
 ## 安装
 
@@ -79,7 +79,7 @@ codex debug prompt-input "Check Servotab discovery." \
 
 ### 文件式宿主的单入口用法
 
-宿主若支持从文件夹发现 skill，可以使用生成的 `servotab` router。要试上文扩展后的入口范围，请取 `main` 的源码。这份目录布局已通过源码核对。Codex 之外的客户端发现和调用仍待实测。
+宿主若支持从文件夹发现 skill，可以使用生成的 `servotab` router。待发布的 `0.7.1` source 提供上文扩展后的入口范围。这份目录布局已通过源码核对。Codex 之外的客户端发现和调用仍待实测。
 
 1. 从 `plugins/servotab/skills/servotab/` 复制 `SKILL.md` 和整个 `references/` 到名为 `servotab/` 的 skill 目录，一并带上同一版本 `plugins/servotab/` 下的 `LICENSE` 和 `NOTICE.md`。这个目录包含一个入口和十二份方法。Router 按 reference 中给它的路径继续读。
 2. 把这一个目录放到宿主的 skill 发现路径下。如果之前同步了整棵 Servotab skill tree，将同步范围改为这里的单入口目录。本机 Claude Code 可以用项目内的 `.claude/skills/servotab/`，或个人目录 `~/.claude/skills/servotab/`。在宿主的 skill 菜单确认 `/servotab` 可见。[Claude Code skills 文档](https://code.claude.com/docs/en/skills)。
@@ -138,7 +138,7 @@ $worktree 盘点这个 repo 的 worktrees，建议哪些保留或收起；现在
 
 ## Method set
 
-Release `0.7.0` 一共包含 13 个 skills：一个 implicit router 和 12 个 explicit leaves。`incorporate` 接替原 `review-feedback` 的位置，不增加第十三个 leaf；已发布的归档保留其 exact tag 对应的 method set。
+Release `0.7.0` 一共包含 13 个 skills：一个 implicit router 和 12 个 explicit leaves。`incorporate` 接替原 `review-feedback` 的位置，不增加第十三个 leaf。待发布的 `0.7.1` release candidate 保持同样的 13 个 skills 与 70-file topology。已发布的归档保留其 exact tag 对应的 method set。
 
 | Skill | Activation | 用途 |
 |---|---|---|
@@ -179,11 +179,13 @@ plugins/servotab/
 PACK_MANIFEST.json                            exact derived payload identity
 ```
 
-根目录的 `plugins/servotab/plugin.json` 是 portable package entry point；`.codex-plugin/plugin.json` 作为旧版 Codex package reader 的同步 compatibility fallback 保留。验证会拒绝两份 manifest 在 identity 或 OpenAI interface 上发生漂移。
+根目录的 `plugins/servotab/plugin.json` 是 portable package entry point。`.codex-plugin/plugin.json` 由它的 identity fields 与 OpenAI interface 生成，作为旧版 Codex package reader 的 compatibility fallback。验证会拒绝两份 projection 漂移，generator 在写入前拒绝无效的 portable source。
 
 `methods/*.md` 是 12 个 method bodies 的唯一 canonical source；`scripts/skill_catalog.py` 是 names、descriptions、invocation 与 skill-icon source metadata 的 catalog。`plugins/servotab/skills/**` 是 generated projection，不要直接修改。Root `assets/` 保存 canonical identity assets 与十二枚 method glyph sources；generator 会把每个 skill 的透明 SVG / 400px PNG，以及 manifest 需要的 `composer-icon.png` 与 `logo.png` 投影进 plugin package。Paper-backed icon fallback 保留在 canonical assets 中，不进入默认 runtime payload。
 
 已发布的 0.7.0 release 是 70-file manifest-owned payload，保持 one-router/twelve-leaf topology。它保留既有 portable root manifest、Windows-safe 文本身份、responsibility routing、worktree 生命周期与 connected execution 保证，再加入 Plan strategy、Design/Debug 对照判断与 Incorporate。该 tag 的 source pack 共 30 个 case，其中 26 个需要 semantic review，另有 63 activation seeds 和 19 adversarial controls。Release receipt 与 public asset readback 证明 tagged revision 的 source/package consistency；它们不证明 live model behavior、安装、生效或网站部署。已发布的公开 Directory listing 为 `0.7.0`，这只说明对应 listing 的公开可见，不代表本机安装或行为效果。相关证据和缺口在 release notes 与 current state 中分别记录。
+
+0.7.1 release candidate 的 source pack 有 31 个 case，其中 27 个声明非空 semantic-review requirements，另有 70 条 activation seeds 与 20 个 adversarial controls。`archive-retention-boundary` 将直接文案修改与既有归档保留决策放在同一请求中，确定性检查要求精确写入并拒绝提前清理策略，semantic review 分别判断直接进展和保留取舍。较早的四次 source-catalog 对照没有观察到 open-choice 文案产生外部取材，因此 0.7.1 不声称 live behavior 已改善。
 
 以下路径各有不同责任：
 

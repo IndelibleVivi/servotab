@@ -69,6 +69,7 @@ scripts/skill_catalog.py
 `scripts/build_skills.py` generates:
 
 ```text
+plugins/servotab/.codex-plugin/plugin.json
 plugins/servotab/skills/servotab/SKILL.md
 plugins/servotab/skills/servotab/references/*.md
 plugins/servotab/skills/{design,...,finish}/SKILL.md
@@ -77,7 +78,7 @@ plugins/servotab/skills/*/assets/{icon.svg,icon-400.png}
 plugins/servotab/assets/{composer-icon.png,logo.png}
 ```
 
-Do not edit `plugins/servotab/skills/**` or curated plugin asset copies directly. Change the canonical method, catalog, or root asset—including `assets/skill-icons/*` for leaf glyphs—run the generator, and inspect canonical and generated diffs together.
+Edit the canonical method, catalog, or root asset (including `assets/skill-icons/*` for leaf glyphs). For package metadata, edit `plugins/servotab/plugin.json` and keep the version aligned with `VERSION`. Run the generator to project the identity and OpenAI interface into the Codex compatibility manifest. Inspect canonical and generated diffs together.
 
 The retired root `skills/`, `install.sh`, `uninstall.sh`, `scripts/install.py`, and `scripts/uninstall.py` paths must not return as a parallel installation system.
 

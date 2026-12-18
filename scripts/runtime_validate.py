@@ -19,6 +19,9 @@ PLUGIN_ROOT = ROOT / PLUGIN_RELATIVE
 PORTABLE_PLUGIN_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
 PORTABLE_PLUGIN_MANIFEST = PLUGIN_RELATIVE / "plugin.json"
 COMPAT_PLUGIN_MANIFEST = PLUGIN_RELATIVE / ".codex-plugin/plugin.json"
+PLUGIN_IDENTITY_FIELDS = (
+    "name", "version", "description", "author", "homepage", "repository", "keywords",
+)
 PACK_MANIFEST = ROOT / "PACK_MANIFEST.json"
 MARKETPLACE = ROOT / ".agents/plugins/marketplace.json"
 ASSET_NAMES = ("composer-icon.png", "logo.png")
@@ -287,30 +290,11 @@ def _validate_plugin_interface(
     return errors
 
 
-def validate_plugin_manifest(root: Path = ROOT) -> list[str]:
+def load_portable_manifest(root: Path, *, asset_root: Path) -> dict[str, Any]:
+    """Validate the source against canonical assets or their packaged copies."""
+    portable = load_json_object(root / PORTABLE_PLUGIN_MANIFEST, "portable plugin manifest")
     errors: list[str] = []
-    plugin_root = root / PLUGIN_RELATIVE
-    for name in LEGAL_FILES:
-        if not (plugin_root / name).is_file():
-            errors.append(f"plugin package is missing {name}")
-
-    try:
-        portable = load_json_object(
-            root / PORTABLE_PLUGIN_MANIFEST, "portable plugin manifest"
-        )
-    except ValueError as exc:
-        return errors + [str(exc)]
-    portable_allowed = {
-        "$schema",
-        "name",
-        "version",
-        "description",
-        "author",
-        "homepage",
-        "repository",
-        "keywords",
-        "extensions",
-    }
+    portable_allowed = {"$schema", *PLUGIN_IDENTITY_FIELDS, "extensions"}
     if set(portable) != portable_allowed:
         errors.append(
             "portable plugin manifest must contain exactly the Agent Plugins "
@@ -337,28 +321,30 @@ def validate_plugin_manifest(root: Path = ROOT) -> list[str]:
     errors.extend(
         _validate_plugin_interface(
             portable_interface,
-            plugin_root=plugin_root,
+            plugin_root=asset_root,
             label="portable plugin manifest",
         )
     )
+    if errors:
+        raise ValueError("\n".join(errors))
+    return portable
+
+
+def validate_plugin_manifest(root: Path = ROOT) -> list[str]:
+    errors: list[str] = []
+    plugin_root = root / PLUGIN_RELATIVE
+    for name in LEGAL_FILES:
+        if not (plugin_root / name).is_file():
+            errors.append(f"plugin package is missing {name}")
 
     try:
+        portable = load_portable_manifest(root, asset_root=plugin_root)
         compatibility = load_json_object(
             root / COMPAT_PLUGIN_MANIFEST, "compatibility plugin manifest"
         )
     except ValueError as exc:
         return errors + [str(exc)]
-    compatibility_allowed = {
-        "name",
-        "version",
-        "description",
-        "author",
-        "homepage",
-        "repository",
-        "keywords",
-        "skills",
-        "interface",
-    }
+    compatibility_allowed = {*PLUGIN_IDENTITY_FIELDS, "skills", "interface"}
     if set(compatibility) != compatibility_allowed:
         errors.append(
             "compatibility plugin manifest must contain exactly the skills-only "
@@ -380,20 +366,11 @@ def validate_plugin_manifest(root: Path = ROOT) -> list[str]:
         )
     )
 
-    identity_fields = (
-        "name",
-        "version",
-        "description",
-        "author",
-        "homepage",
-        "repository",
-        "keywords",
-    )
-    if any(portable.get(field) != compatibility.get(field) for field in identity_fields):
+    if any(portable[field] != compatibility.get(field) for field in PLUGIN_IDENTITY_FIELDS):
         errors.append(
             "portable and compatibility plugin manifests must carry identical identity metadata"
         )
-    if portable_interface != compatibility_interface:
+    if portable["extensions"]["com.openai"]["interface"] != compatibility_interface:
         errors.append(
             "portable OpenAI interface and compatibility plugin interface must be identical"
         )
