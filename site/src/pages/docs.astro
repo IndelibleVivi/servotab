@@ -18,12 +18,12 @@ import { PROJECT_LINKS, RELATED_PROJECTS, repoFile, SITE } from "../config";
     <div class="shell content-layout">
       <p class="section-index">Get started</p>
       <div class="content-prose">
-        <h2 id="get-started-heading">Add the public plugin. Or inspect the tagged source release.</h2>
+        <h2 id="get-started-heading">Install from the directory or from source.</h2>
         <p>
-          Servotab <code>{SITE.directoryVersion}</code> is publicly available in the official OpenAI Plugins Directory.{" "}
-          <a href={PROJECT_LINKS.pluginDirectory}>Open the Servotab listing</a> to add the
-          published plugin. For the GitHub release <code>{SITE.githubReleaseVersion}</code>,
-          install from the tagged checkout below.
+          Add Servotab <code>{SITE.directoryVersion}</code> from the{" "}
+          <a href={PROJECT_LINKS.pluginDirectory}>OpenAI Plugins Directory</a>.
+          To inspect or install the GitHub release <code>{SITE.githubReleaseVersion}</code>{" "}
+          from source, run the commands below.
         </p>
 
         <div class="quickstart-grid">
@@ -72,7 +72,7 @@ codex plugin add servotab@personal`}</code></pre>
           The tagged release covers local scripts, configuration, hooks, automation
           and services outside a repository. On hosts that discover skill folders, follow
           the{" "}
-          <a href={`${repoFile("README.md", SITE.methodContractsRef)}#single-skill-layout-for-file-based-hosts`}>single-skill instructions</a>{" "}
+          <a href={`${repoFile("README.md")}#single-skill-layout-for-file-based-hosts`}>single-skill instructions</a>{" "}
           to copy one router with all twelve references.
         </p>
 

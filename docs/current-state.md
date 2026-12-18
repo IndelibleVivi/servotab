@@ -26,8 +26,9 @@ comparison below missed external discovery. Cross-host activation, full Plan
 behavioral acceptance and receipt-bound Incorporate semantic review remain open.
 
 The [public Directory listing](https://chatgpt.com/plugins/plugins_6a952d7c729c819196646fda7ec9ad94)
-showed `0.7.0` and all thirteen skills on December 18. The [production site](https://servotab.com/docs/)
-selects `v0.7.1` for GitHub installation and all twelve method links. See the [deployment record](#website-and-infrastructure).
+showed `0.7.1` by Yifei Fang with all thirteen skills on December 18.
+The [production site](https://servotab.com/docs/) selects `v0.7.1` for GitHub installation
+and all twelve method links. See the [deployment record](#website-and-infrastructure).
 
 ## Router tightening and single-skill host sync candidate (2026-12-18)
 
@@ -373,6 +374,14 @@ named-host installation and discovery receipt below is a separate runtime-identi
 observation, not a model-effectiveness claim.
 
 ## Host and directory observations
+
+On 2026-12-18, the developer portal marked Servotab `0.7.1` as published.
+The [public listing](https://chatgpt.com/plugins/plugins_6a952d7c729c819196646fda7ec9ad94)
+showed the new “Risk-scaled engineering” subtitle, the startup hook example and all
+thirteen skills. Before publication, the portal passed all thirteen skill checks
+and reported zero metadata or skill findings. The downloaded draft omitted the
+outer `servotab/` folder. All 70 files inside matched the GitHub plugin ZIP byte
+for byte. The public listing provides no archive digest for the distributed copy.
 
 On 2026-10-01 Singapore time, the maintainer refreshed `servotab@personal` from the clean 0.6.5 release source with `codex-cli 0.159.1`. Inventory reported installed and enabled at `0.6.5`; all 70 regular package files matched the source byte for byte with no symlinks, and a fresh `codex debug prompt-input` process discovered `servotab:servotab` from the 0.6.5 cache. This establishes installed identity and fresh-process discovery on that host, not activation inside an already-running conversation, method use or improved model behavior. The public Directory was independently observed at `0.6.4` during release preparation; no 0.6.5 upload or directory publication is recorded.
 

@@ -11,7 +11,7 @@ Servotab is an independent, community-maintained engineering-method plugin for C
 
 **[GitHub release 0.7.1](https://github.com/IndelibleVivi/servotab/releases/tag/v0.7.1)** covers engineering tasks outside Git, including local scripts, configuration, startup hooks, automation and services. A clear edit can proceed while a separate decision stays open. See the [release notes](docs/releases/0.7.1.md).
 
-The [OpenAI Plugins Directory](https://chatgpt.com/plugins/plugins_6a952d7c729c819196646fda7ec9ad94) lists **0.7.0** by Yifei Fang with all thirteen skills. Use the tagged source below for 0.7.1. See [current state](docs/current-state.md) for publication records.
+The [OpenAI Plugins Directory](https://chatgpt.com/plugins/plugins_6a952d7c729c819196646fda7ec9ad94) lists **0.7.1** by Yifei Fang with all thirteen skills. See [current state](docs/current-state.md) for publication records.
 
 **Upgrading from before 0.7.0?** Replace `$review-feedback` calls and saved method paths with `$incorporate`. This method handles specified references, discussions and technical review feedback.
 
@@ -100,7 +100,7 @@ The router may keep a clear, reversible change direct or read one relevant metho
 
 Release `0.7.0` extends `plan` to form and maintain execution strategy: a settled goal can still leave meaningful sequencing, effort, evidence or recovery decisions. It reuses the current task record, revises only affected work when evidence changes, and saves a durable plan when continuity needs it. With no repository convention, `docs/plans/<task-slug>.md` is a fallback; small clear work can stay inline. Resume from the explicit task entry and check current code and evidence before trusting old completion marks. Planning does not switch the host into Plan Mode or add permission to implement, commit or publish.
 
-This Plan upgrade ships in 0.7.0. Its first bounded live comparison accepted all six candidate attempts and five of six baseline attempts; one baseline recovery omitted unknown historical publication state. This small synthetic study does not establish general effectiveness or an efficiency gain, and full behavioral acceptance remains open. See the [specification](docs/specs/plan-strategy.md), [current implementation plan](docs/plans/plan-strategy.md) and [scenario coverage](evals/plan-strategy.md). Tagged `0.7.0` installation examples select this released source contract.
+This Plan upgrade shipped in 0.7.0. Its first bounded live comparison accepted all six candidate attempts and five of six baseline attempts; one baseline recovery omitted unknown historical publication state. This small synthetic study does not establish general effectiveness or an efficiency gain, and full behavioral acceptance remains open. See the [specification](docs/specs/plan-strategy.md), [current implementation plan](docs/plans/plan-strategy.md) and [scenario coverage](evals/plan-strategy.md).
 
 Invoke a method explicitly when you want precise control:
 
