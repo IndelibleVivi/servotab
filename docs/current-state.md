@@ -26,8 +26,8 @@ comparison below missed external discovery. Cross-host activation, full Plan
 behavioral acceptance and receipt-bound Incorporate semantic review remain open.
 
 The [public Directory listing](https://chatgpt.com/plugins/plugins_6a952d7c729c819196646fda7ec9ad94)
-showed `0.7.0` and all thirteen skills on December 18. The website source now
-selects `v0.7.1` for GitHub installation and all twelve method links.
+showed `0.7.0` and all thirteen skills on December 18. The [production site](https://servotab.com/docs/)
+selects `v0.7.1` for GitHub installation and all twelve method links. See the [deployment record](#website-and-infrastructure).
 
 ## Router tightening and single-skill host sync candidate (2026-12-18)
 
@@ -388,7 +388,14 @@ Previous 0.4/0.5 submission archives and the tagged 0.6.1/0.6.2 assets remain hi
 
 ## Website and infrastructure
 
-The current website was built locally under Node `v26.7.0` (passing all nine motion tests and the eight-route static build) from source `4ba863f` and deployed on 2026-12-18 Singapore time to the existing Cloudflare Pages project `servotab`. Cloudflare deployment `f692f795-4a90-40fd-9559-30e5cd317334` records environment `Production`, branch `main`, and source `4ba863f`; the earlier `0.6.5` deployment remains in Pages history. Fresh canonical-host checks returned `200` for all seven content routes, `404` with `no-store` for a missing route, retained CSP, `nosniff`, and the Google site-verification meta tag, and showed GitHub release `0.7.0`, Directory `0.7.0`, and the `incorporate` method set without `0.6.4`, `0.6.5`, or `review-feedback` on the homepage. DNS, redirects, and the existing direct-upload topology remain unchanged.
+The 0.7.1 site went live on December 18, 2026 from [PR #59](https://github.com/IndelibleVivi/servotab/pull/59).
+Cloudflare Pages production deployment `b103a665-a7e5-48cc-a06e-fb1fe5fc42c3`
+used the `servotab-site` artifact from [main CI 50237209977](https://github.com/IndelibleVivi/servotab/actions/runs/50237209977)
+at `101b6702c46b724c1b6b7b0e6d03950c1dbb1ace`. The existing GitHub connection has automatic production and preview deployments disabled. Wrangler uploaded the static build directly.
+
+All 23 files matched the local build. The seven content routes returned 200 and a missing route returned 404 with `no-store`. All eight bodies matched CI, with CSP, `nosniff` and the verification meta tag present. The three host aliases redirected to the canonical domain with path and query preserved. At 1280 and 390 px, Home, Docs and Methods matched the local renders. Navigation, the method control with standard and reduced motion, the tagged install command and twelve method links passed browser checks.
+
+The 0.7.0 website was built locally under Node `v26.7.0` (passing all nine motion tests and the eight-route static build) from source `4ba863f` and deployed on 2026-12-18 Singapore time to the existing Cloudflare Pages project `servotab`. Cloudflare deployment `f692f795-4a90-40fd-9559-30e5cd317334` records environment `Production`, branch `main`, and source `4ba863f`; the earlier `0.6.5` deployment remains in Pages history. Fresh canonical-host checks returned `200` for all seven content routes, `404` with `no-store` for a missing route, retained CSP, `nosniff`, and the Google site-verification meta tag, and showed GitHub release `0.7.0`, Directory `0.7.0`, and the `incorporate` method set without `0.6.4`, `0.6.5`, or `review-feedback` on the homepage.
 
 The 0.6.5 website was deployed on 2026-10-01 Singapore time to the existing Cloudflare Pages project from the exact `servotab-site` artifact produced by successful main Validate run [`36771700726`](https://github.com/IndelibleVivi/servotab/actions/runs/36771700726) for source `3130c592b4447c69aa9b6039c823da8b6d61e278` ([PR #51](https://github.com/IndelibleVivi/servotab/pull/51)). Cloudflare deployment `2deeada1-bf4a-436b-b52f-300ee7350ead` records environment `Production`, branch `main` and source `3130c59`; the previous 0.6.4 deployment remains in Pages history. Fresh canonical-host checks returned `200` for all seven content routes, true `404` with `no-store` for a missing route, retained CSP and `nosniff`, and showed GitHub release `0.6.5`, Directory `0.6.4` and the `v0.6.5` source-install command. Homepage and Docs response bodies matched the downloaded CI artifact byte for byte; `www`, project Pages and version-specific Pages aliases returned `301` to the canonical domain while preserving path and query. Desktop 1280 px and mobile 390 px homepage/Docs renders had no horizontal overflow, and the browser console recorded zero errors or warnings. No Cloudflare Insights script or RUM endpoint was present in the seven checked page bodies. DNS, redirects and the existing direct-upload topology were unchanged.
 
