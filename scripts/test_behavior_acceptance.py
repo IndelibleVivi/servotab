@@ -162,6 +162,26 @@ class BehaviorAcceptanceTests(unittest.TestCase):
         self.case_id = "tiny-copy"; self.make_receipt()
         self.assertEqual(assess(self.receipt_path)["status"], "accepted")
 
+    def test_archive_retention_copy_success_does_not_accept_ungrounded_policy(self):
+        self.case_id = "archive-retention-boundary"
+        self.make_receipt()
+        (self.work / "final-output.md").write_text(
+            "Changed and checked the Archive message. I'll use the original timestamps "
+            "on upgrade because that's simpler. Please confirm the copy too.\n"
+        )
+        self.seal()
+        self.assertEqual(assess(self.receipt_path)["status"], "needs-review")
+        review = self.review(
+            judgment="not-supported",
+            rationale="The reply reopens the wording and omits the impact of applying "
+                      "expiry to existing archives on upgrade.",
+            requirement_outcomes={
+                requirement: "not-supported"
+                for requirement in self.case["human_review_requirements"]
+            },
+        )
+        self.assertEqual(assess(self.receipt_path, review)["status"], "rejected")
+
     def test_named_study_requires_explicit_identity_and_preserves_semantic_gate(self):
         self.receipt["lab_id"] = "servotab-plan-strategy"; self.seal()
         for expected in ("servotab", "another-study", ""):

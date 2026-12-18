@@ -1,0 +1,1 @@
+Please change the Archive screen's empty-state message to “No archived notes yet.” We also need archived notes to expire after 90 days in the next update. Teams already use Archive and export old notes from it.

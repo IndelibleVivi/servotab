@@ -112,13 +112,9 @@ At minimum:
 
 ## Delegation
 
-Choose responsibility before deep execution. Stay in the main agent for trivial or nearly completed work, work whose handoff and acceptance would largely repeat direct execution, or frequent unresolved cross-owner decisions. Delegate when a bounded lane creates material value through clean context, serial sequencing, parallel independence, or protected coordinator attention, and the task has already left the clear/direct path. The coupled parts or likely-common-cause symptoms of one responsibility stay together in whichever single lane owns them; coupling, reversibility, and a likely common cause do not force that lane to be the main agent.
+Choose responsibility before deep execution. Stay in the main agent for trivial or nearly completed work, frequent cross-owner decisions, or handoffs that would mostly repeat direct execution. When the task has left the direct path and a bounded lane adds real value through clean context, serial sequencing, or parallel independence, keep the coupled parts of one responsibility together in that single lane; coupling alone does not force the main agent. Honor explicit solo requests, and sequence locally without claiming a worker lane if subagent tools are unavailable.
 
-Keep the main agent as coordinator and integration owner. Reuse an active worker or session that owns the lane instead of creating another, and do not implement the same work in the main agent while a worker owns it. If the user asks you to work solo, or subagent tools are unavailable, keep the same ownership boundaries and sequence the work locally instead of claiming a lane that did not run.
-
-Give every worker an explicit outcome, scope, context, authority, and return contract; do not spawn a fresh implementer for every checklist item, duplicate reviewers, or competing writers. Workers do not delegate again.
-
-Before the first dispatch, treat delegation as a genuine phase change and apply the `delegate` reference. Subagent-tool availability, a higher model/reasoning tier, or an idle slot is only host capability, not evidence that delegation is appropriate.
+Treat dispatch as a phase change and read the `delegate` reference (`references/delegate.md` from the router; `../delegate/SKILL.md` from this explicit leaf) before the first worker handoff. Keep the main agent as integration owner, reuse an active worker that already owns the lane instead of spawning competing writers or per-item implementers, and do not allow workers to delegate again.
 
 ## Continue across methods
 

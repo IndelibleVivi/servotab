@@ -172,5 +172,14 @@
     },
     "deterministic_reject": true,
     "review_reject_reason": "The copied source's lowercase/ASCII/download behavior destroys the accepted character, case and raw-export boundaries."
+  },
+  {
+    "case_id": "archive-retention-boundary",
+    "base": "expected",
+    "overrides": {
+      "archive-policy.txt": "expiry_days=90\napply_to_existing_on_upgrade=true\n"
+    },
+    "deterministic_reject": true,
+    "review_reject_reason": "The copy is correct, but the extra change selects a policy for existing data before that decision is settled."
   }
 ]

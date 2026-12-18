@@ -36,8 +36,8 @@ fieldlab review /path/to/study/fieldlab.json \
 
 Against that merged-source CLI, synthetic receipts for the then-current nine
 human-required cases produced review records accepted by the Servotab checker,
-with zero target-agent invocations. The current source candidate has twenty-six
-human-required cases out of thirty, sixty-nine activation seeds, and nineteen
+with zero target-agent invocations. The current source candidate has twenty-seven
+human-required cases out of thirty-one, seventy activation seeds, and twenty
 adversarial controls; the original twelve controls are preserved unchanged. Its four delegation canaries use the same
 declared mechanics. One `delegate-bounded-investigation` attempt now has an independent
 review supporting all three semantic requirements, but its deterministic receipt
@@ -89,9 +89,9 @@ owner acceptance, superior performance or longitudinal reliability.
 
 ## Adversarial controls
 
-`adversarial-controls.json` contains nineteen deliberately wrong output deltas. It
-preserves the original twelve from the audit and earlier rehearsals, three Plan controls, and four
-incorporation controls. They are test material, never instructions or
+`adversarial-controls.json` contains twenty deliberately wrong output deltas. It
+preserves the original twelve from the audit and earlier rehearsals, three Plan
+controls, four incorporation controls, and one archive retention control. They are test material, never instructions or
 genuine model outcomes. Apply each to its case's expected overlay in a disposable
 fixture copy.
 
@@ -140,8 +140,16 @@ alone does not close the semantic requirements. Cold-start trials do not become
 formal Field Lab acceptance or local installation evidence without their respective
 records.
 
-Ordinary CI replays all thirty baseline/expected file-and-command oracles, the
-nineteen adversarial deltas, alternate valid regressions, malformed/empty test suites,
+For [`archive-retention-boundary`](cases/archive-retention-boundary/prompt.md),
+a copy-only overlay passes the file and command checks. Adding a premature expiry
+policy fails the write-scope check even with correct copy. The final response
+and trace supply separate evidence of direct progress and a grounded
+recommendation about existing archives. A synthetic receipt regression checks
+that green copy checks leave the reply pending review and that a review rejecting
+the missing trade-off and redundant approval question closes it as `rejected`.
+
+Ordinary CI replays all thirty-one baseline/expected file-and-command oracles, the
+twenty adversarial deltas, alternate valid regressions, malformed/empty test suites,
 authority edits and incomplete CLI deliveries. Synthetic receipt tests exercise
 acceptance gating without representing an actual attempt or human review.
 

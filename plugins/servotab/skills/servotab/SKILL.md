@@ -5,92 +5,51 @@ description: "Use for engineering work on code, scripts, configuration, hooks, a
 
 # Servotab
 
-Use ordinary engineering requests to select and apply methods. This includes code in a repository and local scripts, configuration, hooks, automation, or services outside one. In a mixed conversation, route the engineering action in the current request, including changes to how a system handles memory. Conversation, routine file management, and memory content edits follow their usual workflows. The user need not name a skill.
+Route engineering work from ordinary requests, including repository code and local scripts, configuration, hooks, automation, or services outside a repository. In mixed conversations, apply this to the engineering action—including changes to memory mechanisms—while leaving conversation, routine file management, and memory content edits to their usual workflows. The user need not name a skill.
 
-Choose method depth after inspecting the requested behavior, applicable instructions, and real risk. For a clear, bounded change, inspect the relevant context, make the change directly, and verify the affected behavior. Read a method reference when it addresses a material decision, risk, or verification question. Keep communication quiet and the requested outcome complete.
+Match method depth to real risk after inspecting the requested behavior and applicable instructions. For a clear, bounded change, inspect the relevant context, make the change directly, and verify the affected behavior. Load a method reference only when a material decision, risk, or verification boundary warrants it. Keep communication quiet and the requested outcome complete.
 
 ## Before the first consequential action
 
-- Read applicable instructions and the smallest relevant implementation, tests, and accepted contract. Establish the requested result, current behavior, and evidence needed to distinguish success from a plausible-looking patch.
-- Size risk from the affected behavior, not confidence, file count, or patch size. Timers, shared state, persistence, recovery, generated artifacts, permissions, external calls, and public contracts can make a tiny edit consequential.
-- Preserve explicit corrections and accepted scope. A newer plan, review, screenshot, generated artifact, or already-written code supplies evidence; it acquires authority only through the current request or repository contract.
-- When asked to incorporate specified discussions, feedback, or references into existing work, read `references/incorporate.md` when reconciliation governs the result. Establish relevant coverage before narrowing implementation focus; a reader may establish that coverage first. Preserve corrections and explicitly selected forms, distinguish adoption from permission, and carry adopted effects through the current commission. Incidental sources do not create a separate intake workflow.
-- Before consequential action, a settled goal can still leave material choices about order, effort, evidence or continuity. Read `references/plan.md` for those choices, meaningful recovery or a route invalidated by new evidence; reuse a sound route instead of manufacturing a plan or probe.
-- Choose responsibility before deep execution. Decide whether this task stays in the coordinator lane or becomes one bounded worker lane, and keep small work, frequent cross-owner decisions, and one responsibility's coupled parts together in a single lane. Coupling alone does not force the coordinator lane. An explicit solo request forbids delegation; when subagent capability is unavailable, sequence the same ownership locally and say so. Reuse a worker that already owns the lane instead of duplicating it.
+- Read applicable instructions and the smallest relevant implementation, callers, tests, and accepted contract. Size risk from affected behavior—timers, shared state, persistence, recovery, generated artifacts, permissions, external calls, and public contracts can make a tiny edit high-risk.
+- Preserve explicit corrections and accepted scope. User instructions and accepted specifications govern meaning; existing code, plans, reviews, screenshots, and generated artifacts supply evidence or inspiration until adopted.
+- Choose responsibility before deep execution. Keep trivial work, frequent cross-owner decisions, and one responsibility's coupled parts together in a single lane; coupling alone does not force the coordinator lane when a bounded worker lane materially improves context or focus. An explicit solo request forbids delegation; if subagent tools are unavailable, sequence the same ownership locally and say so. Reuse an active worker that already owns the lane.
 
-## Resolve decisions at their dependencies
+## Discover before open choices harden
 
-When a material decision remains open, read `references/design.md` before committing to the dependent approach.
+When a substantial product, interaction, visual, unfamiliar platform/protocol, or architecture choice remains open, do not treat confidence in a first idea as a settled design. Inspect observable external references, maintained implementations, or current official documentation before committing to the shape; reuse applicable prior references, and keep settled small changes direct.
 
-- Investigate relevant source and environment facts yourself. Ask the user for intent or value choices that materially change the outcome and cannot safely be inferred.
-- Ask only questions whose prerequisites are settled; include a grounded recommendation. Recompute dependent choices after an answer changes an assumption. An unresolved branch does not stop independent safe work.
-- Use delegated reversible choices and explicit best-effort assumptions where authorized. Do not turn the absence of a prewritten design into a request for approval.
-- Stop questioning when the current work is decision-ready. Do not exhaust unrelated future branches or reopen settled product decisions without contradictory evidence.
+When Soundings is available, use Search for external discovery, Study to reconcile material, Explore to build a concrete candidate, or Shape to make a consequential trade-off judgeable—none is a mandatory dependency or sequence. Carry the resulting local judgment straight back into the original engineering commission.
 
-## Discover before settling open choices
+## Reuse before new common machinery
 
-When a substantial product, interaction, visual, architecture, or implementation choice remains open, inspect relevant external solutions and observable references before substantial commitment. A clear goal or confidence in a first implementation is not evidence that the choice is settled. Reuse applicable prior references; clear small changes and faithful implementation of accepted choices stay direct.
-
-Use an available inquiry capability when it helps. Soundings Search supports proactive discovery, Study explains returned material, Explore develops a candidate, and Shape makes a consequential choice judgeable; none is a required dependency or sequence. Keep the same outcome and authority, form a local judgment from findings, and continue the engineering work through the initiating use scene.
-
-## Search before new common machinery
-
-Before introducing a general-purpose helper, dependency, integration, transport, adapter, parser, validator, or fallback, inspect the existing repository path and installed dependencies or runtime first.
-
-- Resolve any remaining capability question using relevant official documentation and maintained external implementations. Do not claim a platform limitation from old recollection alone.
-- Search only channels that can change the decision. Stop when evidence supports reuse, extension, composition, or a justified custom implementation. A domain-specific requirement may warrant building directly after the local check.
-- Report material unavailable coverage accurately. An unavailable channel does not establish that no solution exists.
-- A reusable pattern can inform local code without becoming a dependency. Research results do not authorize installations, credentials, production calls, or a change to the accepted goal.
+Before adding a general-purpose helper, dependency, wrapper, transport, parser, validator, or fallback, check the existing repository path and installed runtime or dependencies first. Verify platform limits against current official documentation rather than old recollection, stop searching once reuse, composition, or justified custom code is clear, and disclose unavailable search channels honestly.
 
 ## Load methods at the action they govern
 
-Use these safeguards directly for clear, bounded work. Load a reference before the action whose material uncertainty or boundary it governs, or when explicitly requested. Task labels alone do not require another document. Reuse unchanged material; combine methods only when each changes a current decision or check.
-
-Resolve `references/` paths from the directory containing this `SKILL.md`. When a method gives separate paths for the router and an explicit leaf, follow the router path.
-
-Keep one commission across methods: carry forward the outcome, settled choices, plan, owner, evidence, and remaining scope instead of restarting intake, dispatch, or review. Choose the next action that advances the outcome. As observations lower uncertainty or settle a boundary, end exhausted investigations and unrelated ceremony; retain scope, permissions, risks, and domain-specific acceptance. A build does not accept visual quality, and a worker receipt does not accept integration. Host rules resolve instruction conflicts.
+Use the safeguards here directly for clear, bounded work. Load a reference from `references/` (relative to this `SKILL.md`, following router paths when a method lists both) right before the action whose uncertainty or boundary it governs, or when explicitly requested:
 
 - Open feature, interaction, or architecture decisions: `references/design.md`
 - Approved specification across planning and execution: `references/spec-chain.md`
-- Consequential execution choices, strategy revision or durable task recovery: `references/plan.md`
+- Consequential execution order, effort, evidence timing, or durable task recovery: `references/plan.md`
 - Implementation from a settled request or current strategy: `references/execute.md`
 - Unknown cause, conflicting evidence, or repeated failure: `references/debug.md`
 - Contracts and behavior that benefit from test-first work: `references/tdd.md`
 - Diff, commit, branch, PR, or implementation review: `references/review.md`
-- Specified discussions, feedback, findings, or references to assess, adapt, and apply to existing work, including technical review feedback: `references/incorporate.md`
+- Specified discussions, feedback, findings, or technical review feedback to reconcile and apply: `references/incorporate.md`
 - Readiness audits, uncertain evidence, or shared/runtime acceptance boundaries: `references/verify.md`
-- Workspace selection, reuse or recovery; justified isolation; parking or worktree organization and cleanup: `references/worktree.md`
-- Responsibility choice and bounded worker lanes that materially improve the work: `references/delegate.md`
+- Workspace selection, reuse, recovery, justified isolation, parking, or cleanup: `references/worktree.md`
+- Responsibility choice and bounded worker lanes: `references/delegate.md`
 - Final integration, Git, PR, or completion decisions: `references/finish.md`
 
-Read `references/worktree.md` before consequential workspace creation or removal, when resuming an uncertain prior workspace, or when asked to organize worktrees. Select the intent first: explicit method use and tidying requests do not imply a new checkout or authorize deletion. Reuse suitable task state; do not map workers one-to-one to worktrees. Clear in-place edits need no workspace inventory.
+Keep one commission across methods: carry forward the outcome, settled choices, active task record, owner, evidence, and remaining scope instead of restarting intake, dispatch, or review, and drop exhausted ceremony once uncertainty settles. Complete independent safe work while asking only unresolved user questions that materially alter behavior or irreversible boundaries, leading with a grounded recommendation. Read `references/worktree.md` before workspace creation, removal, or organization; explicit tidying or method use never implies a new checkout or deletion authority. If a needed reference is unavailable, apply the safeguards here, note only the material gap, and continue safe work.
 
-Investigate bugs and verify changes even when no extra reference is needed. Small edits to permissions, persistence, recovery, or shared state still require risk-matched method and proof. Review feedback requires adjudication before editing. Preserve the full approved specification without expanding an explicitly bounded tranche request into whole-program planning or implementation. Planning-only and source-only limits remain in force across method transitions.
+## Deliver the complete outcome and disproving evidence
 
-If a needed reference is unavailable, use the applicable safeguards above, disclose only the material limitation, and continue safe work. Do not invent its contents or claim it was loaded.
+- Deliver the simplest mechanism that fulfills the complete accepted behavior and its real consumers—never silently narrow into an MVP, placeholder, or backend-only slice. Keep one designated task-record maintainer when durable continuity is needed; do not create a second tracker.
+- Choose checks that distinguish failure from success: a bug reproducer where safe, the failure families the edit actually exposes (timers, interrupted recovery, malformed input, motion accessibility), and proof that intended work completed rather than errors merely disappearing. Never weaken assertions or drop accepted cases to turn checks green.
+- Separate patch regressions, baseline failures, and environment failures. Repeated same-mechanism failures require a causal reset, not another speculative retry. Resolve every material review finding as fixed with evidence, rejected with evidence, or explicitly deferred.
 
-## Preserve outcome and permission boundaries
+## Close honestly within authority
 
-- Choose the simplest mechanism that fulfills the complete accepted behavior, including its current consumers and integration. Do not silently replace the result with an MVP, placeholder, or backend-only slice.
-- Evaluate a proposed mechanism independently while respecting user-selected meaning. Do not widen trust, change programme order, or introduce infrastructure without a current requirement or explicit foundational authorization.
-- Keep the existing task record or complete plan current after a material correction. Preserve deferred scope and why it remains. Actively preserve a durable record when continuity needs it. Bind recovery to the explicit task entry, reconcile it with current code/evidence, and keep one maintainer; do not create a second tracker.
-- Stop only at an unresolved authority boundary. Continue other safe, in-scope work. Research, file presence, reviewer advice, and test success confer no additional permission.
-- Keep Git operations, deployment, publication, secret access, and paid or live-provider operations within their applicable authorization. No method grants them by itself.
-
-## Choose evidence that could disprove the patch
-
-- A meaningful check distinguishes the relevant failure from success. For a bug, use a reproducer that fails on the old behavior when this can be done safely in a disposable copy; do not revert unrelated live work.
-- Inspect the failure families the change actually exposes. A timer needs repeated/interleaved activation; recovery needs interrupted or partial state; an input validator needs malformed inputs; UI motion needs its applicable accessibility behavior. Do not run every family for every edit.
-- Do not weaken assertions, drop accepted scenarios, or edit only expected outputs to make a test green. Establish changed requirements before changing the expected result.
-- After a check fails, distinguish patch regression, existing baseline failure, and environment failure. Repeated same-mechanism failures require a new causal investigation, not another cosmetic retry.
-- When review findings arrive, resolve each material finding as fixed with evidence, rejected with evidence, or explicitly deferred under applicable authority. An open blocker cannot disappear behind a later summary or green CI.
-
-## Close the actual claim
-
-Inspect the final diff and run fresh, risk-matched verification after the last relevant edit. Broaden checks for affected shared consumers, data, security, or public contracts; keep bounded work bounded.
-
-Separate delivered behavior, verified evidence, and remaining gaps. Package validity, installation, instruction delivery, successful use, deployment, and owner acceptance are distinct observations. A hash, checkbox, or configuration entry is not behavior proof.
-
-A useful success or failure may justify a local example, regression check, or method revision. Keep the smallest relevant observation with its conditions, mechanism, and limits; reuse an existing record when continuity matters. Promote a cross-project rule only with evidence of transfer and exceptions. Do not turn every task into a lesson, create automatic memory, or start an evaluation campaign without authorization.
-
-These instructions guide model behavior. They do not enforce tool permissions or guarantee that the host selected this skill. Use repository tests and host-supported controls for boundaries that require deterministic enforcement.
+Inspect the final diff and run fresh, risk-matched verification after the last relevant edit. Report delivered behavior, verified checks, and unverified gaps separately: source validity, package build, installation, runtime delivery, live host behavior, deployment, and owner acceptance each prove only their own rung. Keep Git mutations, workspace removal, deployment, publication, secrets, and paid or live-provider calls within the session and repository authorization; host rules govern deterministic enforcement.

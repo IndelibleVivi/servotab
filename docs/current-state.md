@@ -1,5 +1,15 @@
 # Servotab release state
 
+## Router tightening and single-skill host sync candidate (2026-12-18)
+
+`scripts/build_skills.py` (`ROUTER_BODY`) was compacted to remove repeated permission boilerplate and pre-routing method duplication while sharpening the open-choice external discovery trigger. `methods/execute.md` deduplicated its delegation section against `methods/delegate.md`. Generated skills, router references, and `PACK_MANIFEST.json` were regenerated; the 13-skill, 70-file topology, `0.7.0` metadata, and all `scripts/selftest.py` anchors remain intact.
+
+The unreleased source evidence pack now integrates `archive-retention-boundary` (31 cases total, 27 with `human_review_requirements`, 70 activation seeds in `evals/activation-prompts.csv`, and 20 adversarial controls in `evals/adversarial-controls.json`). Repository checks validate deterministic fixtures and synthetic acceptance gating without invoking a target model.
+
+The owner confirmed that the public OpenAI Plugins Directory listing is published at `0.7.0`. Website source (`site/src/config.ts` `directoryVersion: "0.7.0"`), both README editions, and this state document reflect that publication separately from the immutable `v0.7.0` GitHub release receipt, because the public directory listing exposes no package digest.
+
+Local maintainer installations were refreshed from this candidate source across Codex (`servotab@personal`) and file-based hosts via a single-skill `servotab` router projection (`SKILL.md` plus `references/`, with explicit-only leaves disabled on non-Codex hosts). Cross-host natural-language routing and open-choice external discovery behavior remain unverified by live trials.
+
 ## Engineering router source candidate (2026-11-24)
 
 The router description now covers small engineering tasks, local scripts, configuration, hooks, automation, and services inside and outside repositories. The router body keeps clear work direct and applies additional method at the depth the task warrants. The [single-skill layout](../README.md#single-skill-layout-for-file-based-hosts) uses the generated router and its twelve references, with the package license and notice. The Codex package has one implicit router, twelve explicit leaves, and seventy files.

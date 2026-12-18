@@ -130,8 +130,8 @@
     },
     {
       "path": "plugins/servotab/skills/execute/SKILL.md",
-      "size": 14581,
-      "sha256": "64cf676914251fd99cd589c7349d7c7b008db0970c361422895f62d5c9c38e3e"
+      "size": 14026,
+      "sha256": "ba94f631d8a92ce776bdffba4efc395b2c2d36b9858a5f8e54a4918e2710027d"
     },
     {
       "path": "plugins/servotab/skills/execute/agents/openai.yaml",
@@ -230,8 +230,8 @@
     },
     {
       "path": "plugins/servotab/skills/servotab/SKILL.md",
-      "size": 12748,
-      "sha256": "918fc74caf1dbd33385ec1645c6405bd23a660125e287eb5d7ef1ab448c7c9a6"
+      "size": 7051,
+      "sha256": "857468a26f7c21553e3a11f827cb688c3343c7fceef6e4d46865ab106354023b"
     },
     {
       "path": "plugins/servotab/skills/servotab/agents/openai.yaml",
@@ -265,8 +265,8 @@
     },
     {
       "path": "plugins/servotab/skills/servotab/references/execute.md",
-      "size": 14366,
-      "sha256": "37039c5df6919e74cbc9ccbff9bb6328da4a81f6e10d4b7468e3847c6b0882fc"
+      "size": 13811,
+      "sha256": "a3816877060e2c041bb7575fc986bc5a073301ea3bfeac7e60a7278be7b7b8ab"
     },
     {
       "path": "plugins/servotab/skills/servotab/references/finish.md",

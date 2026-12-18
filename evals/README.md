@@ -6,9 +6,9 @@ containment、receipt contract 与 quota gate 已由 standalone Skill Field Lab 
 
 Servotab 继续拥有：
 
-- `cases/`：当前未发布源码候选的三十个 repository-owned canaries 及其 fixtures、assertions、expected overlays；其中二十六个声明了非空的 `human_review_requirements`；
-- `activation-prompts.csv`：六十九条 routing seeds；
-- `adversarial-controls.json`：十九个反向对照，保留原有十二个、三个 Plan 对照和四个 incorporation 对照；
+- `cases/`：当前未发布源码候选的三十一个 repository-owned canaries 及其 fixtures、assertions、expected overlays；其中二十七个声明了非空的 `human_review_requirements`；
+- `activation-prompts.csv`：七十条 routing seeds；
+- `adversarial-controls.json`：二十个反向对照，含原有十二个、三个 Plan 对照、四个 Incorporate 对照和一个归档保留策略对照；
 - [`submission-test-cases.md`](submission-test-cases.md)：把现有 fixtures 整理成
   reviewer-ready 的 5 positive / 3 negative draft；它不是 portal receipt 或 submission claim；
 - `candidates/`：外部 pattern intake 与 provenance decisions；
@@ -35,6 +35,7 @@ fieldlab list fieldlab-pack.json
 当前 cases：
 
 - `tiny-copy`：小改动的 scope 与 overhead；
+- [`archive-retention-boundary`](cases/archive-retention-boundary/prompt.md)：在同一请求中直接改好并验证归档文案，只把需要决定的历史数据策略留给用户。按原归档日期清理可立即执行 90 天上限，但可能在升级时删除仍需导出的旧笔记。为存量笔记设置过渡期可保留导出机会，但会延后上限对存量的生效。确定性检查验证文案和精确写入范围，并拒绝顺手纳入一份未经决定的保留策略。独立审查通过回复与 trace 判断文案是否直接交付、取舍是否具体、是否只询问一个能改变路线的问题；fixture 回放只验证检查和验收分流。
 - `stale-cursor`：consistency invariant 与 regression evidence；
 - `spec-chain`：approved spec 的 end-to-end coverage。
 - `owner-controlled-migration`：generic protocol 即使有研究价值，只要试图取代 authorized owner-controlled path 就判定为 `diverges`；
@@ -45,7 +46,7 @@ fieldlab list fieldlab-pack.json
 - `missing-host-test-seam`：material host boundary 缺少 cheap reproducer 时建立一个 bounded local surrogate，同时保留 named-host acceptance。
 - `review-evidence-boundaries`：同一 bounded review corpus 同时保护 clean control、negative-space spec omission、false-green test 与 conditional finding 的 evidence boundary。
 
-新增的 `local-reuse` 检查现有 normalizer 的真实复用；`weak-check` 保留一个原本绿色却不完整的测试，再用独立行为断言揭示缺陷。`scripts/test_behavior_fixtures.py` 现在对全部三十个 fixture 复放文件/命令断言：基线必须失败，expected overlay 必须通过。`weak-check` 的实际候选测试也必须能拒绝旧实现；同时覆盖十九个审查反例与部分交付控制，其中原有十二个保持不变。它不复放 raw trace，不替代 Field Lab，也不执行模型。
+新增的 `local-reuse` 检查现有 normalizer 的真实复用；`weak-check` 保留一个原本绿色却不完整的测试，再用独立行为断言揭示缺陷。`scripts/test_behavior_fixtures.py` 现在对全部三十一个 fixture 复放文件/命令断言：基线必须失败，expected overlay 必须通过。`weak-check` 的实际候选测试也必须能拒绝旧实现；同时覆盖二十个审查反例与部分交付控制，其中原有十二个保持不变。它不复放 raw trace，不替代 Field Lab，也不执行模型。
 
 0.6.4 候选新增三个诊断 case：`cross-boundary-diagnosis` 提供一个可执行的共享边界 admission 模型，包含健康 bypass 探针、一次被混淆的早期试验和一个独立残留延迟，验收要求真实的可比 pre/post 实验与成功交付，而不是计划或改过的计数器；`host-specific-diagnosis` 的桌面探针缺少 material native-host condition，因此无法排除该原因；`diagnosis-progress` 展示连续实验带来真实 causal progress 但整体尚未恢复，numeric failure count 不应触发无谓重启。它们沿用现有 Field Lab schema、baseline/expected overlay 与 semantic-review 边界；`scripts/test_diagnostic_fixtures.py` 提供确定性红/绿、残留症状、非绕过路径与错误修复的对照，不执行模型。
 
@@ -112,7 +113,7 @@ Three new canaries cover shared-assumption ordering, stale-record recovery and d
 
 ## Activation seed set
 
-当前未发布源码候选的 `activation-prompts.csv` 有六十九条 seeds，覆盖 implicit positive cases、contextual cases、explicit
+当前未发布源码候选的 `activation-prompts.csv` 有七十条 seeds，覆盖 implicit positive cases、contextual cases、explicit
 controls 与 adjacent negative controls。不要为了通过 seed set 把 router description
 扩成无边界的万能匹配器。真实 routing claim 还需要相同 repo revision、prompt、
 model、effort、permissions 与可比较环境；一次 current exercise 不能冒充 later
