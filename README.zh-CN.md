@@ -11,7 +11,7 @@ Servotab 是一个 independent、community-maintained 的 Codex engineering plug
 
 **[GitHub 0.7.1](https://github.com/IndelibleVivi/servotab/releases/tag/v0.7.1)** 把工程入口扩展到 Git 仓库外的脚本、配置、启动钩子、自动化和服务。一项请求里既有明确的小改，又有待定的决策时，可以先完成独立的小改。见[发布说明](docs/releases/0.7.1.md)。
 
-[OpenAI 插件目录](https://chatgpt.com/plugins/plugins_6a952d7c729c819196646fda7ec9ad94) 公开显示 **0.7.0**，开发者为 Yifei Fang，共 13 个技能。安装 0.7.1 请使用下方的源码命令。各渠道的发布记录见[当前状态](docs/current-state.md)。
+[OpenAI 插件目录](https://chatgpt.com/plugins/plugins_6a952d7c729c819196646fda7ec9ad94) 已上线 **0.7.1**，开发者为 Yifei Fang，共 13 个技能。各渠道的发布记录见[当前状态](docs/current-state.md)。
 
 **从 0.7.0 之前的版本升级时**，请把原有的 `$review-feedback` 调用和保存的方法路径改成 `$incorporate`。指定的参考资料、讨论和技术审查反馈都由这个方法处理。
 
@@ -98,7 +98,7 @@ Router 会按任务的真实 pressure 决定保持 direct，还是读取一份�
 
 Release `0.7.0` 把 `plan` 扩展为持续的执行策略：目标已定，仍可能需要安排顺序、投入、证据时机与恢复。它复用同一任务记录，新证据只修订受影响的工作；需要跨阶段或跨会话接续时主动保存。没有 repo 约定时，可使用 `docs/plans/<task-slug>.md`；清楚的小改允许只保留行内策略。恢复时从明确任务入口核对当前代码与证据，不盲信旧的完成勾选。规划不会切换 harness 的 Plan Mode，也不增加实施、提交或发布权限。
 
-这项 Plan 升级随 0.7.0 发布。首轮有界 live 对照中，候选六次全部 accepted，基线六次中五次 accepted；一次基线恢复遗漏了历史发布状态仍未知的信息。这组小规模合成试验不证明普遍效果或效率提升，完整行为验收仍未关闭。见[规格](docs/specs/plan-strategy.md)、[当前实施计划](docs/plans/plan-strategy.md)与[场景覆盖](evals/plan-strategy.md)。安装示例中的 tagged `0.7.0` 指向这份已发布 source contract。
+这项 Plan 升级随 0.7.0 发布。首轮有界 live 对照中，候选六次全部 accepted，基线六次中五次 accepted；一次基线恢复遗漏了历史发布状态仍未知的信息。这组小规模合成试验不证明普遍效果或效率提升，完整行为验收仍未关闭。见[规格](docs/specs/plan-strategy.md)、[当前实施计划](docs/plans/plan-strategy.md)与[场景覆盖](evals/plan-strategy.md)。
 
 明确需要某个 method 时可以直接调用：
 
