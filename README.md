@@ -15,6 +15,8 @@ The owner-confirmed [OpenAI Plugins Directory listing](https://chatgpt.com/plugi
 
 **Upgrade to 0.7.0:** change explicit `$review-feedback` calls and saved method-path references to `$incorporate`. No compatibility alias ships; technical review verification and shared-contract correction remain within Incorporate. Older tagged archives and the separately observed directory payload retain their published method sets.
 
+**[0.7.1 release candidate](docs/releases/0.7.1.md)** covers engineering tasks outside Git, including local scripts, configuration, hooks, automation and services. For a request that mixes a small edit with an open decision, the router calls for progress on the edit while the decision is resolved. Specified references and feedback go to `incorporate`.
+
 ## What Servotab changes
 
 Servotab keeps four stable promises:
@@ -32,9 +34,7 @@ The [Incorporate](methods/incorporate.md) method carries specified discussions, 
 
 Release `0.6.5` develops that same complete-outcome thesis at execution time. Cross-component plans identify an early path through the real entry point and material state boundary; execution connects and observes that path before multiplying peer features, preserving risk-appropriate red-green work and the full accepted scope; and a confirmed review correction follows the shared contract to affected consumers while protecting legitimate exceptions and explicit write limits. When several methods participate, the goal, plan, responsibility owner, evidence, and remaining scope stay continuous instead of restarting the commission. The new `feedback-correction-radius` canary separates visible regression checks from an independent complete-contract oracle and semantic review; these checks do not establish improved target-model behavior.
 
-The current source router names code, local scripts, configuration, hooks, automation, and services as engineering work, including small jobs outside a repository. Once opened, it keeps clear changes direct and reads a method only when the work warrants it. Routine computer use, standalone explanations, conversation, and memory content edits stay with their usual workflows.
-
-The current source also adds proactive external discovery before substantial open product, interaction, visual, architecture, or implementation choices. It reuses applicable references, preserves settled small changes, and can use Soundings when available without making it a dependency. The task owner carries findings into the original engineering work. These source updates follow the tagged release. See [current state](docs/current-state.md) for verification and availability.
+The pending `0.7.1` router asks for relevant external references or current documentation before a substantial product, interaction, visual, architecture, or implementation choice hardens. Clear changes stay direct, and Soundings can help when available without becoming a dependency.
 
 ## Install
 
@@ -81,7 +81,7 @@ This source-checkout route is distinct from the officially published directory p
 
 ### Single-skill layout for file-based hosts
 
-For a host that discovers skill folders, use the generated `servotab` router. Use the `main` source checkout to try the expanded routing described above. The folder layout is verified from source. Host discovery and invocation outside Codex have yet to be verified on a running client.
+For a host that discovers skill folders, use the generated `servotab` router. The pending `0.7.1` source provides the expanded routing described above. The folder layout is verified from source. Host discovery and invocation outside Codex have yet to be verified on a running client.
 
 1. Copy `SKILL.md` and the entire `references/` directory from `plugins/servotab/skills/servotab/` into a `servotab/` skill folder. Include `LICENSE` and `NOTICE.md` from `plugins/servotab/` at the same revision. This provides one entry point and all twelve methods. The router follows the router-side paths in the references.
 2. Place that single directory where the host discovers skills. If you already sync the whole Servotab skill tree, select only this router layout in the sync. In local Claude Code, use `.claude/skills/servotab/` for a project or `~/.claude/skills/servotab/` for personal use. Confirm `/servotab` appears in the host's skill menu. [Claude Code skills documentation](https://code.claude.com/docs/en/skills).
@@ -140,7 +140,7 @@ Calling `$worktree` does not request a new checkout. Parking can remove an inact
 
 ## Method set
 
-Release `0.7.0` contains thirteen skills: one implicit router and twelve explicit leaves. `incorporate` takes the former `review-feedback` slot; it does not add a thirteenth leaf. Published release artifacts retain the method set recorded for their exact tags.
+Release `0.7.0` contains thirteen skills: one implicit router and twelve explicit leaves. `incorporate` takes the former `review-feedback` slot; it does not add a thirteenth leaf. The pending `0.7.1` release candidate keeps the same thirteen skills and 70-file topology. Published release artifacts retain the method set recorded for their exact tags.
 
 | Skill | Activation | Purpose |
 |---|---|---|
@@ -181,7 +181,7 @@ plugins/servotab/
 PACK_MANIFEST.json                            exact derived payload identity
 ```
 
-Root `plugins/servotab/plugin.json` is the portable package entry point. The `.codex-plugin/plugin.json` file remains a synchronized compatibility fallback for older Codex package readers; validation rejects identity or OpenAI-interface drift between them.
+Root `plugins/servotab/plugin.json` is the portable package entry point. The `.codex-plugin/plugin.json` file is generated from its identity fields and OpenAI interface as a compatibility fallback for older Codex package readers. Validation rejects drift between the two projections, and generation refuses invalid portable source before writing.
 
 The twelve method bodies under `methods/*.md` are canonical. `scripts/skill_catalog.py` owns names, descriptions, prompts, activation metadata, and skill-icon source routing. Root `assets/` owns the router projections and twelve leaf-glyph sources. `plugins/servotab/skills/**` is generated projection—including two icon assets per skill—and must not be edited directly. Paper-backed contrast fallbacks remain canonical source assets but are not shipped in the default runtime payload.
 
@@ -198,6 +198,8 @@ Other surfaces have separate jobs:
 The tagged 0.7.0 release contains exactly 70 manifest-owned package files with one implicit router and twelve explicit-only leaves. It retains the portable root manifest, Windows-safe text identity, responsibility routing, workspace lifecycle and connected execution guarantees from earlier releases, then adds Plan strategy, comparative Design/Debug judgments and Incorporate. Its source pack contains thirty cases; twenty-six require semantic review, with sixty-three activation seeds and nineteen adversarial controls. Deterministic fixtures and repository tests do not establish live model behavior.
 
 The 0.7.0 release receipt and public asset readback prove source and package consistency for the tagged revision under the observed checks. They do not prove behavior on every machine, website deployment, installation, activation, or owner acceptance on those separate surfaces. The published official directory listing is at `0.7.0`, which establishes public availability of that listing surface only; it does not expose package bytes, prove local installation, or establish live model effectiveness. Exact checks and remaining behavioral evidence are recorded in the release notes and current state.
+
+The 0.7.1 release candidate has 31 cases, 27 with non-empty semantic-review requirements, 70 activation seeds, and 20 adversarial controls. `archive-retention-boundary` pairs a direct copy edit with one unresolved decision about existing archived notes. Its deterministic checks require the exact copy change and reject a premature retention policy. Semantic review keeps the progress and retention trade-off separate from those file checks. A four-run source-catalog comparison did not show the earlier open-choice text producing external discovery, so 0.7.1 claims no live behavior improvement.
 
 Maintainers with the standalone `fieldlab` CLI may inspect the source-owned subject pack without invoking a target model:
 

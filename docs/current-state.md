@@ -1,12 +1,24 @@
 # Servotab release state
 
+## 0.7.1 release preparation (2026-12-18)
+
+The [0.7.1 source](releases/0.7.1.md) covers local engineering work outside Git.
+The compact router sends material decisions to Design and specified references to
+Incorporate, and calls for external evidence before a substantial open implementation
+choice. The generator now derives the Codex compatibility manifest from the portable
+manifest and checks both projections for drift. The source includes 31 cases, 27
+with human-review requirements, 70 activation seeds and 20 adversarial controls.
+Host selection and the effect of this revision on external discovery remain unverified.
+
+GitHub Latest and the [public Directory listing](https://chatgpt.com/plugins/plugins_6a952d7c729c819196646fda7ec9ad94)
+both show `0.7.0`. On December 18 the logged-out listing showed all thirteen skills,
+including Incorporate and Worktree. The listing exposes no package digest.
+
 ## Router tightening and single-skill host sync candidate (2026-12-18)
 
 `scripts/build_skills.py` (`ROUTER_BODY`) was compacted to remove repeated permission boilerplate and pre-routing method duplication while sharpening the open-choice external discovery trigger. `methods/execute.md` deduplicated its delegation section against `methods/delegate.md`. Generated skills, router references, and `PACK_MANIFEST.json` were regenerated; the 13-skill, 70-file topology, `0.7.0` metadata, and all `scripts/selftest.py` anchors remain intact.
 
-The unreleased source evidence pack now integrates `archive-retention-boundary` (31 cases total, 27 with `human_review_requirements`, 70 activation seeds in `evals/activation-prompts.csv`, and 20 adversarial controls in `evals/adversarial-controls.json`). Repository checks validate deterministic fixtures and synthetic acceptance gating without invoking a target model.
-
-The owner confirmed that the public OpenAI Plugins Directory listing is published at `0.7.0`. Website source (`site/src/config.ts` `directoryVersion: "0.7.0"`), both README editions, and this state document reflect that publication separately from the immutable `v0.7.0` GitHub release receipt, because the public directory listing exposes no package digest.
+The source added `archive-retention-boundary`. Repository checks validate deterministic fixtures and synthetic acceptance gating without invoking a target model.
 
 Local maintainer installations were refreshed from this candidate source across Codex (`servotab@personal`) and file-based hosts via a single-skill `servotab` router projection (`SKILL.md` plus `references/`, with explicit-only leaves disabled on non-Codex hosts). Cross-host natural-language routing and open-choice external discovery behavior remain unverified by live trials.
 
@@ -64,11 +76,10 @@ a disposable release-fixture cleanup race. Fixtures now disable automatic Git
 maintenance; the focused nine-test suite passed with zero maintenance launches,
 and subsequent PR and exact-main cross-platform gates passed.
 
-The last separately observed public Directory version is `0.6.4`; no OpenAI
-upload or publication is established by this release. The production website
-remains at its separately observed 0.6.5 deployment below. Website source now
-targets the 0.7.0 GitHub install and method contracts; source updates do not deploy
-that site. No new local installation or activation was performed. The October 12
+At GitHub publication on October 14, the last observed public Directory version
+was `0.6.4` and the production website still served the 0.6.5 deployment.
+The website source targeted the 0.7.0 GitHub install and method contracts.
+That release step included no local installation or activation. The October 12
 installation receipt below retains its `0.6.5` candidate identity. Full Plan
 behavioral acceptance and receipt-bound Incorporate semantic acceptance remain
 open; publication does not close either, and no new live-model evaluation ran.

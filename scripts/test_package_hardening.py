@@ -189,6 +189,41 @@ class ContractTests(unittest.TestCase):
         data=json.loads(path.read_text());data['mcpServers']={};path.write_text(json.dumps(data))
         self.assertTrue(validate_plugin_manifest(self.root))
 
+    def test_generator_syncs_compatibility_manifest_from_portable_source(self):
+        plugin = self.root / "plugins/servotab"
+        source = plugin / "plugin.json"
+        portable = json.loads(source.read_text(encoding="utf-8"))
+        portable["version"] = "1.2.3"
+        portable["extensions"]["com.openai"]["interface"]["longDescription"] = "Updated guidance"
+        source.write_text(json.dumps(portable), encoding="utf-8")
+        (self.root / "VERSION").write_text("1.2.3\n", encoding="utf-8")
+
+        errors = check(self.root)
+        target = Path("plugins/servotab/.codex-plugin/plugin.json")
+        self.assertIn(f"generated file is stale: {target}", errors)
+        write(self.root)
+        self.assertEqual(check(self.root), [])
+        self.assertEqual(validate_plugin_manifest(self.root), [])
+        self.assertEqual(json.loads(source.read_text(encoding="utf-8")), portable)
+
+    def test_generator_rejects_invalid_portable_source_before_writing(self):
+        plugin = self.root / "plugins/servotab"
+        target = plugin / ".codex-plugin/plugin.json"
+        before = target.read_bytes()
+        (plugin / "plugin.json").write_text('{"name":"wrong"}', encoding="utf-8")
+        self.assertTrue(check(self.root))
+        with self.assertRaises(ValueError):
+            write(self.root)
+        self.assertEqual(target.read_bytes(), before)
+
+    def test_generator_flags_extra_compatibility_files_in_both_modes(self):
+        extra = self.root / "plugins/servotab/.codex-plugin/extra.json"
+        extra.write_bytes(b"{}")
+        self.assertTrue(any("extra.json" in error for error in check(self.root)))
+        with self.assertRaisesRegex(ValueError, "extra.json"):
+            write(self.root)
+        self.assertEqual(extra.read_bytes(), b"{}")
+
     def test_marketplace_identity(self):
         path=self.root/'.agents/plugins/marketplace.json'
         data=json.loads(path.read_text());data['name']='other';path.write_text(json.dumps(data))

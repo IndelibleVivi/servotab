@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -207,8 +208,8 @@ def main() -> int:
     assert_true(IMPLICIT_SKILL_NAMES == ("servotab",), "implicit activation must be servotab only")
     assert_true(len(REFERENCE_METHOD_NAMES) == 12, "router must expose exactly 12 references")
     assert_true(
-        (ROOT / "VERSION").read_text(encoding="utf-8").strip() == "0.7.0",
-        "candidate version must be 0.7.0",
+        (ROOT / "VERSION").read_text(encoding="utf-8").strip() == "0.7.1",
+        "candidate version must be 0.7.1",
     )
 
     method_files = {path.name for path in (ROOT / "methods").glob("*.md")}
@@ -230,8 +231,20 @@ def main() -> int:
     router = (skills_root / "servotab" / "SKILL.md").read_text(encoding="utf-8")
     assert_true("# Servotab" in router, "router identity is wrong")
     assert_true("references/delegate.md" in router, "router lost delegate routing")
-    assert_true("references/incorporate.md" in router, "router lost incorporation routing")
-    assert_true("references/design.md" in router, "router lost design routing")
+    # Keep each trigger coupled to its instruction in the single-skill entry.
+    for trigger, instruction in (
+        ("specified references", "references/incorporate.md"),
+        ("material decision", "references/design.md"),
+        ("implementation", "external references"),
+        ("dependent choices", "Stop asking"),
+    ):
+        assert_true(
+            any(
+                re.search(rf"\b{re.escape(trigger)}\b", line) and instruction in line
+                for line in router.splitlines()
+            ),
+            f"router lost the link between {trigger!r} and {instruction!r}",
+        )
     assert_true("$soft" not in router and "Softpowers" not in router, "router retains old branding")
 
     execute = (ROOT / "methods" / "execute.md").read_text(encoding="utf-8")

@@ -7,10 +7,15 @@ import shutil
 import sys
 from pathlib import Path
 
+from runtime_validate import (
+    ASSET_NAMES,
+    COMPAT_PLUGIN_MANIFEST,
+    PLUGIN_IDENTITY_FIELDS,
+    load_portable_manifest,
+)
 from skill_catalog import METHODS, ROUTER, SKILL_ICON_SOURCES
 
 ROOT = Path(__file__).resolve().parents[1]
-ASSET_NAMES = ("composer-icon.png", "logo.png")
 
 ROUTER_BODY = """# Servotab
 
@@ -24,11 +29,13 @@ Match method depth to real risk after inspecting the requested behavior and appl
 - Preserve explicit corrections and accepted scope. User instructions and accepted specifications govern meaning; existing code, plans, reviews, screenshots, and generated artifacts supply evidence or inspiration until adopted.
 - Choose responsibility before deep execution. Keep trivial work, frequent cross-owner decisions, and one responsibility's coupled parts together in a single lane; coupling alone does not force the coordinator lane when a bounded worker lane materially improves context or focus. An explicit solo request forbids delegation; if subagent tools are unavailable, sequence the same ownership locally and say so. Reuse an active worker that already owns the lane.
 
-## Discover before open choices harden
+## Resolve open decisions before acting on them
 
-When a substantial product, interaction, visual, unfamiliar platform/protocol, or architecture choice remains open, do not treat confidence in a first idea as a settled design. Inspect observable external references, maintained implementations, or current official documentation before committing to the shape; reuse applicable prior references, and keep settled small changes direct.
+Investigate facts first. Resolve prerequisites before dependent choices. Ask only when the user's answer materially changes behavior or an irreversible action, give a grounded recommendation, and continue independent safe work. After a correction, revisit only the choices it affects. Stop asking once the current work can proceed.
 
-When Soundings is available, use Search for external discovery, Study to reconcile material, Explore to build a concrete candidate, or Shape to make a consequential trade-off judgeable—none is a mandatory dependency or sequence. Carry the resulting local judgment straight back into the original engineering commission.
+Before settling a substantial open choice about product behavior, interaction, visuals, architecture, implementation, or an unfamiliar platform or protocol, inspect relevant external references, maintained implementations, or current official documentation. A clear goal can leave the approach open. Reuse applicable prior evidence and keep settled small changes direct.
+
+When available, Soundings can help you discover sources (Search), reconcile material (Study), build a candidate (Explore), or compare trade-offs (Shape). Use only what helps, then apply the findings to the original task.
 
 ## Reuse before new common machinery
 
@@ -38,20 +45,20 @@ Before adding a general-purpose helper, dependency, wrapper, transport, parser, 
 
 Use the safeguards here directly for clear, bounded work. Load a reference from `references/` (relative to this `SKILL.md`, following router paths when a method lists both) right before the action whose uncertainty or boundary it governs, or when explicitly requested:
 
-- Open feature, interaction, or architecture decisions: `references/design.md`
+- When a material decision remains open, read `references/design.md` before committing to the approach that depends on it.
 - Approved specification across planning and execution: `references/spec-chain.md`
 - Consequential execution order, effort, evidence timing, or durable task recovery: `references/plan.md`
 - Implementation from a settled request or current strategy: `references/execute.md`
 - Unknown cause, conflicting evidence, or repeated failure: `references/debug.md`
 - Contracts and behavior that benefit from test-first work: `references/tdd.md`
 - Diff, commit, branch, PR, or implementation review: `references/review.md`
-- Specified discussions, feedback, findings, or technical review feedback to reconcile and apply: `references/incorporate.md`
+- To assess and apply specified references, discussions, findings, or feedback (including code review), read `references/incorporate.md` before narrowing the work.
 - Readiness audits, uncertain evidence, or shared/runtime acceptance boundaries: `references/verify.md`
 - Workspace selection, reuse, recovery, justified isolation, parking, or cleanup: `references/worktree.md`
 - Responsibility choice and bounded worker lanes: `references/delegate.md`
 - Final integration, Git, PR, or completion decisions: `references/finish.md`
 
-Keep one commission across methods: carry forward the outcome, settled choices, active task record, owner, evidence, and remaining scope instead of restarting intake, dispatch, or review, and drop exhausted ceremony once uncertainty settles. Complete independent safe work while asking only unresolved user questions that materially alter behavior or irreversible boundaries, leading with a grounded recommendation. Read `references/worktree.md` before workspace creation, removal, or organization; explicit tidying or method use never implies a new checkout or deletion authority. If a needed reference is unavailable, apply the safeguards here, note only the material gap, and continue safe work.
+Keep one commission across methods. Carry forward the outcome, settled choices, active task record, owner, evidence, and remaining scope. Read `references/worktree.md` before workspace creation, removal, or organization. Explicit tidying or method use never implies a new checkout or deletion authority. If a needed reference is unavailable, apply the safeguards here, note only the material gap, and continue safe work.
 
 ## Deliver the complete outcome and disproving evidence
 
@@ -121,7 +128,15 @@ def add_skill_icons(
 
 def expected_files(root: Path = ROOT) -> dict[Path, bytes]:
     methods_dir, skills_dir, _, _ = locations(root)
-    files: dict[Path, bytes] = {}
+    portable = load_portable_manifest(root, asset_root=root)
+    compatibility = {field: portable[field] for field in PLUGIN_IDENTITY_FIELDS}
+    compatibility["skills"] = "./skills/"
+    compatibility["interface"] = portable["extensions"]["com.openai"]["interface"]
+    files = {
+        root / COMPAT_PLUGIN_MANIFEST: (
+            json.dumps(compatibility, ensure_ascii=False, indent=2) + "\n"
+        ).encode("utf-8"),
+    }
     router_dir = skills_dir / str(ROUTER["name"])
     files[router_dir / "SKILL.md"] = (
         frontmatter(str(ROUTER["name"]), str(ROUTER["description"])) + ROUTER_BODY
@@ -176,8 +191,23 @@ def symlink_errors(root: Path) -> list[str]:
     return errors
 
 
+def unowned_generated_paths(root: Path, expected: dict[Path, bytes]) -> list[str]:
+    _, skills_dir, _, plugin_assets_dir = locations(root)
+    owned = set(expected) | {plugin_assets_dir / name for name in ASSET_NAMES}
+    directories = {parent for path in owned for parent in path.parents}
+    errors = []
+    for base in (skills_dir, plugin_assets_dir, (root / COMPAT_PLUGIN_MANIFEST).parent):
+        for item in base.rglob("*"):
+            if item.is_dir() and item in directories:
+                continue
+            if item.is_file() and item in owned:
+                continue
+            errors.append(f"unowned generated path requires explicit removal: {item.relative_to(root)}")
+    return errors
+
+
 def check(root: Path = ROOT) -> list[str]:
-    _, skills_dir, legacy_skills_dir, plugin_assets_dir = locations(root)
+    _, _, legacy_skills_dir, plugin_assets_dir = locations(root)
     errors: list[str] = symlink_errors(root)
     if errors:
         return errors
@@ -185,6 +215,8 @@ def check(root: Path = ROOT) -> list[str]:
         expected = expected_files(root)
     except FileNotFoundError as exc:
         return [f"missing canonical source: {exc.filename}"]
+    except ValueError as exc:
+        return [str(exc)]
 
     for path, content in expected.items():
         if not path.is_file():
@@ -192,11 +224,7 @@ def check(root: Path = ROOT) -> list[str]:
         elif canonical_generated_bytes(path, path.read_bytes()) != content:
             errors.append(f"generated file is stale: {path.relative_to(root)}")
 
-    allowed = {path.resolve() for path in expected}
-    if skills_dir.is_dir():
-        for item in skills_dir.rglob("*"):
-            if item.is_file() and item.resolve() not in allowed:
-                errors.append(f"unexpected generated payload file: {item.relative_to(root)}")
+    errors.extend(unowned_generated_paths(root, expected))
 
     if legacy_skills_dir.exists() or legacy_skills_dir.is_symlink():
         errors.append("retired root skills/ projection still exists")
@@ -211,15 +239,11 @@ def check(root: Path = ROOT) -> list[str]:
             errors.append(f"missing plugin asset: plugins/servotab/assets/{name}")
         elif source.read_bytes() != target.read_bytes():
             errors.append(f"plugin asset is stale: plugins/servotab/assets/{name}")
-    if plugin_assets_dir.is_dir():
-        for item in plugin_assets_dir.iterdir():
-            if item.name not in ASSET_NAMES:
-                errors.append(f"unexpected plugin asset: {item.relative_to(root)}")
     return errors
 
 
 def write(root: Path = ROOT) -> None:
-    _, skills_dir, legacy_skills_dir, plugin_assets_dir = locations(root)
+    _, _, legacy_skills_dir, plugin_assets_dir = locations(root)
     if legacy_skills_dir.exists() or legacy_skills_dir.is_symlink():
         raise FileExistsError(
             f"retired root skills/ projection still exists: {legacy_skills_dir}; "
@@ -229,12 +253,9 @@ def write(root: Path = ROOT) -> None:
     if errors:
         raise ValueError("; ".join(errors))
     expected = expected_files(root)
-    owned = set(expected) | {plugin_assets_dir / name for name in ASSET_NAMES}
-    directories = {parent for path in owned for parent in path.parents}
-    for base in (skills_dir, plugin_assets_dir):
-        for item in base.rglob("*"):
-            if item not in owned and (not item.is_dir() or item not in directories):
-                raise ValueError(f"unowned generated path requires explicit removal: {item.relative_to(root)}")
+    errors = unowned_generated_paths(root, expected)
+    if errors:
+        raise ValueError("; ".join(errors))
     for path, content in expected.items():
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(content)
@@ -248,7 +269,7 @@ def write(root: Path = ROOT) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Generate the Servotab plugin skills and curated package assets."
+        description="Generate Servotab skills, assets, and the Codex compatibility manifest."
     )
     parser.add_argument("--check", action="store_true", help="Fail if generated files are stale")
     args = parser.parse_args()
@@ -260,7 +281,7 @@ def main() -> int:
             for error in errors:
                 print(f"- {error}", file=sys.stderr)
             return 1
-        print("Servotab methods, plugin skills, and curated assets are in sync.")
+        print("Servotab methods, plugin skills, assets, and compatibility manifest are in sync.")
         return 0
 
     try:

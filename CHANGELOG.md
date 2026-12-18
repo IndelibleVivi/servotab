@@ -1,8 +1,21 @@
 # Changelog
 
+## 0.7.1 — release preparation, 2026-12-18
+
+During preparation, the GitHub release and the observed public Directory listing both showed `0.7.0`. The [0.7.1 package](docs/releases/0.7.1.md) has one implicit router, twelve explicit methods and 70 files.
+
+- Broaden the router's stated engineering scope to code, small scripts, configuration, hooks, automation, and services inside or outside repositories. Clear local changes stay direct, and routine computer use, standalone explanations, conversation, and memory content edits stay outside the entry.
+- Restore router guidance for substantial open choices, including implementation. Before a product, interaction, visual, architecture, implementation, or unfamiliar platform choice hardens, inspect relevant external references, maintained implementations, or current official documentation. `design` keeps the detailed decision-development path, and Soundings remains optional.
+- Resolve facts and prerequisites before dependent decisions. Ask only questions whose answers materially change behavior or an irreversible action, give a grounded recommendation, continue independent safe work, revisit only affected choices, and stop asking when the work can proceed.
+- Point specified references, discussions, findings, and feedback, including code review, to `incorporate` before narrowing the work.
+- Point `execute` to the Delegate reference before the first worker handoff.
+- Generate the Codex compatibility manifest from the portable manifest. Flag invalid source and unowned files before writing.
+- Document how to copy the router, its references and both rights files into one skill folder for file-based hosts. Live invocation on these hosts still needs testing.
+- Add `archive-retention-boundary` to the source evidence pack. The pack now has 31 cases, 27 with non-empty semantic-review requirements, 70 activation seeds, and 20 adversarial controls. Deterministic fixtures and acceptance checks do not establish target-model behavior.
+
 ## 0.7.0 — published 2026-10-14
 
-The exact `v0.7.0` revision `0c79fac18628f97a5b22db932e69f7aa3859b373` and four release assets were published as GitHub Latest on 2026-10-14 Singapore time. Main CI, local build, draft download and fresh public download passed the complete release-artifact check. This brings the accumulated Plan strategy, Design/Debug judgments and Incorporate work into one version. The last separately observed Directory listing remains `0.6.4`; the immutable `v0.6.5` artifacts are unchanged. See [current state](docs/current-state.md).
+The exact `v0.7.0` revision `0c79fac18628f97a5b22db932e69f7aa3859b373` and four release assets were published as GitHub Latest on 2026-10-14 Singapore time. Main CI, local build, draft download and fresh public download passed the complete release-artifact check. This brings the accumulated Plan strategy, Design/Debug judgments and Incorporate work into one version. At that release, the last separately observed Directory listing was `0.6.4`, and the directory was later observed at `0.7.0`. The immutable `v0.6.5` artifacts are unchanged. See [current state](docs/current-state.md).
 
 - Extend `plan` to form and revise execution strategy even with a settled goal, arrange effort and evidence, and preserve durable task continuity through one explicit task entry and maintainer. Router, Execute, Spec Chain, Delegate and Finish share the same task rather than creating parallel progress records. Small clear work stays direct.
 - Ground selective-failure diagnosis in the closest verified working case. Distinguish a design recommendation from its nearest viable alternative by the deciding condition; optionally separate conflicting properties by time, location, condition or scale when useful.
