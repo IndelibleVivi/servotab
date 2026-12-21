@@ -407,6 +407,25 @@ Previous 0.4/0.5 submission archives and the tagged 0.6.1/0.6.2 assets remain hi
 
 ## Website and infrastructure
 
+On December 21, 2026, [PR #64](https://github.com/IndelibleVivi/servotab/pull/64)
+added a link from [Home](https://servotab.com/) to the three
+[starter prompts](https://servotab.com/docs/#starter-prompts). The site showed
+GitHub 0.7.2 and Directory 0.7.1. The source install command and all twelve
+method links pointed to `v0.7.2`.
+
+Wrangler uploaded the `servotab-site` artifact from
+[main CI 50805840617](https://github.com/IndelibleVivi/servotab/actions/runs/50805840617)
+at `ae24405b7e04e506ab24b6935b55def727390036` to Cloudflare Pages production
+deployment `d0af1e47-a3e1-4c71-a1b0-c9ea0dab0a55`. All 23 files matched the
+local build. Only Home, Docs and Methods changed from the previous deployment.
+
+All seven public pages returned 200. A missing route returned 404 with
+`no-store`. All eight responses included CSP and `nosniff` headers. Their bodies
+matched CI and included the verification meta tag. All three host aliases
+returned 301 with the path and query intact. At 1280 and 390 px, ten live
+screenshots matched the local renders. Keyboard and touch navigation, both
+motion settings and the three prompts from the manifest passed browser checks.
+
 On December 18, 2026, [PR #61](https://github.com/IndelibleVivi/servotab/pull/61)
 updated Home and Docs after the Directory published 0.7.1. Cloudflare Pages
 production deployment `66c7cb12-7a90-4bef-94fb-d41cc5f42ed1` used the
