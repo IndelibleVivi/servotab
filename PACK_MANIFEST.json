@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "pack": "servotab",
-  "version": "0.7.1",
+  "version": "0.7.2",
   "plugin": "plugins/servotab",
   "skills": [
     "servotab",
@@ -40,8 +40,8 @@
   "files": [
     {
       "path": "plugins/servotab/.codex-plugin/plugin.json",
-      "size": 1706,
-      "sha256": "cb50ac62d68fff3c631e7986a1a370c878aca589fb955e10df1357e85a4ceed9"
+      "size": 2289,
+      "sha256": "ec9d9d3898f84ac14c8b48becee453fac24a85a3ef3f83141bf64aa533110f6a"
     },
     {
       "path": "plugins/servotab/LICENSE",
@@ -65,8 +65,8 @@
     },
     {
       "path": "plugins/servotab/plugin.json",
-      "size": 1900,
-      "sha256": "a9349cbb3500b600dfd172167f521c6ab87f876453ddae6fa7be527876b496ad"
+      "size": 2491,
+      "sha256": "66666cfedd918ad6ab51dfe2216a24275a8600e124bbc1af42241723f185197a"
     },
     {
       "path": "plugins/servotab/skills/debug/SKILL.md",
@@ -235,8 +235,8 @@
     },
     {
       "path": "plugins/servotab/skills/servotab/agents/openai.yaml",
-      "size": 433,
-      "sha256": "1aeefdc83f20776432a47293147d86270dc29cd5061c74555c0ba1ef2c56d26b"
+      "size": 368,
+      "sha256": "08eb5ef8b5f98be7069a13628f29957c84afb37759060901c69c08404b29c1c1"
     },
     {
       "path": "plugins/servotab/skills/servotab/assets/icon-400.png",

@@ -5,7 +5,9 @@
 [![Validate](https://github.com/IndelibleVivi/servotab/actions/workflows/validate.yml/badge.svg)](https://github.com/IndelibleVivi/servotab/actions/workflows/validate.yml)
 [![License: layered](https://img.shields.io/badge/license-SUL--1.0%20%2B%20CC%20BY--NC--SA%204.0-blue.svg)](LICENSING.md)
 
-Servotab 是一个 independent、community-maintained 的 Codex engineering plugin：清楚的改动保持直接，风险和不确定性升高时才加载更强的方法，最后用 fresh evidence 关闭真实 outcome。
+Servotab 是一款由社区独立维护的 Codex 插件，帮助 Codex 规划和实现改动、排查故障、审查代码。
+
+超时提示里有个错字，直接改就好。要是缩短了超时时间，第一次请求还没结束，重试就可能已经发出。Servotab 会引导 Codex 追踪这两次请求，检查会不会重复写入。
 
 > Method as exponent, not machinery.
 
@@ -88,10 +90,16 @@ codex debug prompt-input "Check Servotab discovery." \
 
 ## 怎么用
 
-普通任务直接说：
+用自己的话描述任务就行。想直接调用 Servotab，在开头加上 `$servotab`。
 
 ```text
 修复移动端输入时消息气泡上移的问题，找到根因后直接实现并验证。
+```
+
+第一次在 Git 仓库里试用，可以用 [0.7.2 源码候选版](plugins/servotab/plugin.json) 的审查提示。
+
+```text
+用 $review 检查我的改动。如果工作区干净，就检查最近一次提交。只报告能给出证据的 bug。
 ```
 
 Router 会按任务的真实 pressure 决定保持 direct，还是读取一份相关 reference。它不会宣布内部分类，也不会因为 method 可用就制造 plan、worktree、TDD、subagent 或第二轮 review。进入深层执行前，它还会先确定 responsibility：有界、noisy 或足够实质的 lane 可以交给一个 worker；显式 solo request 留在主 session；trivial 工作或频繁的 cross-owner 决策不会为了 coordination benefit 被拆分。Coupling 本身从不强制走主 session，一个 responsibility 内部耦合的部分只需留在同一个 lane 里。
@@ -100,11 +108,7 @@ Release `0.7.0` 把 `plan` 扩展为持续的执行策略：目标已定，仍�
 
 这项 Plan 升级随 0.7.0 发布。首轮有界 live 对照中，候选六次全部 accepted，基线六次中五次 accepted；一次基线恢复遗漏了历史发布状态仍未知的信息。这组小规模合成试验不证明普遍效果或效率提升，完整行为验收仍未关闭。见[规格](docs/specs/plan-strategy.md)、[当前实施计划](docs/plans/plan-strategy.md)与[场景覆盖](evals/plan-strategy.md)。
 
-明确需要某个 method 时可以直接调用：
-
-```text
-$review 审查当前 dirty diff，只报告可操作的 P0–P2 findings。
-```
+遇到回归问题或已有定稿的规格，也可以直接点名相应的方法。
 
 ```text
 $tdd 为这个 stale cursor bug 建立严格 red-green 回归证据。

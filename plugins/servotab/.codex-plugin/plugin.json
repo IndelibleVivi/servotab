@@ -1,7 +1,7 @@
 {
   "name": "servotab",
-  "version": "0.7.1",
-  "description": "A quiet, risk-scaled engineering method layer for Codex.",
+  "version": "0.7.2",
+  "description": "Plan, build, debug, and review code in Codex. Keep clear edits simple and test the paths a change could break.",
   "author": {
     "name": "Yifei Fang",
     "url": "https://servotab.com"
@@ -10,30 +10,37 @@
   "repository": "https://github.com/IndelibleVivi/servotab",
   "keywords": [
     "codex",
-    "engineering",
-    "methods",
+    "debugging",
+    "code-review",
+    "planning",
+    "architecture",
+    "tdd",
+    "refactoring",
+    "worktree",
     "verification"
   ],
   "skills": "./skills/",
   "interface": {
     "displayName": "Servotab",
-    "shortDescription": "Risk-scaled engineering",
-    "longDescription": "Servotab helps Codex plan, change, debug, review, and verify code, scripts, configuration, hooks, automation, and services, inside or outside a repository. Clear changes stay direct. Risk and uncertainty determine method depth, and fresh evidence verifies the complete requested outcome.",
+    "shortDescription": "Code rigor without the drag",
+    "longDescription": "Ask Codex in plain language, or start with $servotab. Fixing a typo in a timeout message takes a quick edit. Shortening the timeout by one second can trigger a retry while the first request is still running. Servotab helps Codex trace both requests and check for duplicate writes. Use it for code, scripts, configuration, hooks, and services inside or outside a repository. You can also choose one of 12 methods directly, such as $design, $debug, or $review.",
     "developerName": "Yifei Fang",
     "category": "Developer Tools",
     "capabilities": [
-      "Engineering guidance",
-      "Risk-scaled methods",
-      "Fresh verification"
+      "Compare design options against the existing code",
+      "Carry the full spec through planning and implementation",
+      "Reproduce failures and trace them to their root cause",
+      "Review diffs for regressions and apply accepted feedback across callers",
+      "Verify changes through the entry points people use"
     ],
     "websiteURL": "https://servotab.com",
     "supportURL": "https://servotab.com/support",
     "privacyPolicyURL": "https://servotab.com/privacy",
     "termsOfServiceURL": "https://servotab.com/terms",
     "defaultPrompt": [
-      "Use $servotab to find why this local startup hook fails, fix the cause, and verify the repair.",
-      "Use $review to inspect this diff and report only verified, actionable correctness and regression findings.",
-      "Use $spec-chain to turn this approved specification into a complete implementation plan without shrinking its scope."
+      "Use $review to check my diff, or the latest commit if the working tree is clean. Report only bugs you can demonstrate.",
+      "Use $servotab to run the project's quick checks. If one fails, find and fix the root cause, then rerun the checks.",
+      "Use $servotab to implement this change. Weigh any design trade-offs, update affected callers, and test the result."
     ],
     "brandColor": "#315EFB",
     "composerIcon": "./assets/composer-icon.png",

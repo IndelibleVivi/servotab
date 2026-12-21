@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.2 — unreleased
+
+- Give the plugin and its router the subtitle “Code rigor without the drag”. Describe the difference between editing a timeout message and changing the timeout itself.
+- Expand discovery terms and replace the starter prompts with a diff or commit review, a failing check to diagnose and repair, and a change to implement and test.
+
 ## 0.7.1 — published 2026-12-18
 
 [GitHub published 0.7.1](https://github.com/IndelibleVivi/servotab/releases/tag/v0.7.1) from `bba2441` with one implicit router, twelve explicit methods and 70 files. The [OpenAI Plugins Directory](https://chatgpt.com/plugins/plugins_6a952d7c729c819196646fda7ec9ad94) published 0.7.1 with all thirteen skills on the same day. See the [release notes](docs/releases/0.7.1.md).

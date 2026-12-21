@@ -1,10 +1,10 @@
-# Packaging audit — Servotab 0.7.1
+# Packaging audit — Servotab 0.7.2 source candidate
 
 This maintainer audit covers source and package consistency. The CI run and `release-receipt.json` identify the exact revision. Live behavior and publication records appear in [current state](docs/current-state.md).
 
 ## Identity and ownership
 
-`VERSION`, both plugin manifests and `PACK_MANIFEST.json` identify `servotab` version `0.7.1`. The publisher and maintainer is Yifei Fang, with public creator credit to Faye & Cove. The `personal` marketplace selects `servotab@personal` from `plugins/servotab`. The 70 files comprise one portable manifest, one generated compatibility manifest, two rights files, two curated assets, 13 skill bodies, 13 metadata files, 26 skill icons and 12 router references.
+`VERSION`, both plugin manifests and `PACK_MANIFEST.json` identify `servotab` version `0.7.2`. The publisher and maintainer is Yifei Fang, with public creator credit to Faye & Cove. The `personal` marketplace selects `servotab@personal` from `plugins/servotab`. The 70 files comprise one portable manifest, one generated compatibility manifest, two rights files, two curated assets, 13 skill bodies, 13 metadata files, 26 skill icons and 12 router references.
 
 `methods/*.md` owns method bodies, `skill_catalog.py` owns metadata/icon routing, `build_skills.py` owns the router and generation rules, and root `assets/` owns icon bytes. Generated files and `PACK_MANIFEST.json` are projections. The sole implicit-eligible skill is `servotab`; all twelve method leaves remain explicit-only. No hook, MCP server, hidden runtime, global instruction file, telemetry, or account is added to the package.
 
@@ -20,7 +20,7 @@ Regressions cover the previously accepted malformed SVG/PNG inputs, metadata amb
 
 Disposable release-test repositories disable automatic Git maintenance so detached maintenance cannot race their temporary-directory cleanup. The archive rejection and reproducibility assertions remain unchanged.
 
-The 0.7.1 source pack contains thirty-one behavior cases. Twenty-seven declare non-empty human-review requirements, with seventy activation seeds and twenty adversarial controls. Since 0.7.0, one behavior case, seven activation seeds, and one adversarial control were added. `archive-retention-boundary` checks an exact copy edit and rejects a premature retention policy while leaving progress and the legacy-archive trade-off to semantic review. The 0.7.0 release added three Plan strategy and two Incorporate cases and refined the Design/Debug judgment contracts. Disposable Git regressions establish removal/recovery mechanisms separately. Rehearsal file assertions, fixture controls, and Git tests do not establish target-agent behavior or general method effectiveness.
+The 0.7.2 candidate carries the 0.7.1 evidence pack of thirty-one behavior cases. Twenty-seven declare non-empty human-review requirements, with seventy activation seeds and twenty adversarial controls. Since 0.7.0, one behavior case, seven activation seeds, and one adversarial control were added. `archive-retention-boundary` checks an exact copy edit and rejects a premature retention policy while leaving progress and the legacy-archive trade-off to semantic review. The 0.7.0 release added three Plan strategy and two Incorporate cases and refined the Design/Debug judgment contracts. Disposable Git regressions establish removal/recovery mechanisms separately. Rehearsal file assertions, fixture controls, and Git tests do not establish target-agent behavior or general method effectiveness.
 
 ## Run the gate
 
