@@ -9,7 +9,7 @@ import unicodedata
 from pathlib import Path
 from typing import Any
 
-from skill_catalog import IMPLICIT_SKILL_NAMES, REFERENCE_METHOD_NAMES, SKILL_NAMES
+from skill_catalog import IMPLICIT_SKILL_NAMES, REFERENCE_METHOD_NAMES, ROUTER, SKILL_NAMES
 
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
@@ -175,7 +175,10 @@ def _validate_plugin_identity(
     version = (root / "VERSION").read_text(encoding="utf-8").strip()
     if manifest.get("version") != version:
         errors.append(f"{label} version must match VERSION")
-    if manifest.get("description") != "A quiet, risk-scaled engineering method layer for Codex.":
+    if manifest.get("description") != (
+        "Plan, build, debug, and review code in Codex. Keep clear edits simple "
+        "and test the paths a change could break."
+    ):
         errors.append(f"{label} description drifted from the product contract")
     expected_public_urls = {
         "homepage": "https://servotab.com",
@@ -195,7 +198,10 @@ def _validate_plugin_identity(
         if author.get("url") != "https://servotab.com":
             errors.append(f"{label} author.url must be 'https://servotab.com'")
     keywords = manifest.get("keywords")
-    if keywords != ["codex", "engineering", "methods", "verification"]:
+    if keywords != [
+        "codex", "debugging", "code-review", "planning", "architecture",
+        "tdd", "refactoring", "worktree", "verification",
+    ]:
         errors.append(f"{label} keywords drifted from the package contract")
     return errors
 
@@ -211,13 +217,15 @@ def _validate_plugin_interface(
         return [f"{label} interface must be an object"]
     expected_values = {
         "displayName": "Servotab",
-        "shortDescription": "Risk-scaled engineering",
+        "shortDescription": ROUTER["short_description"],
         "developerName": PUBLISHER_NAME,
         "category": "Developer Tools",
         "capabilities": [
-            "Engineering guidance",
-            "Risk-scaled methods",
-            "Fresh verification",
+            "Compare design options against the existing code",
+            "Carry the full spec through planning and implementation",
+            "Reproduce failures and trace them to their root cause",
+            "Review diffs for regressions and apply accepted feedback across callers",
+            "Verify changes through the entry points people use",
         ],
         "websiteURL": "https://servotab.com",
         "supportURL": "https://servotab.com/support",

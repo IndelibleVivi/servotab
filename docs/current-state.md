@@ -1,5 +1,9 @@
 # Servotab release state
 
+## Source candidate — 0.7.2
+
+The [plugin listing](../plugins/servotab/plugin.json) and [router menu](../plugins/servotab/skills/servotab/agents/openai.yaml) use “Code rigor without the drag”. The first starter reviews the latest commit on a clean working tree. The other two cover failed checks and implementation. The candidate uses the 0.7.1 routing criteria, method bodies and evaluation pack. The effect on discovery and first use is unmeasured.
+
 ## Current release — 0.7.1 (2026-12-18)
 
 [Servotab 0.7.1](https://github.com/IndelibleVivi/servotab/releases/tag/v0.7.1)

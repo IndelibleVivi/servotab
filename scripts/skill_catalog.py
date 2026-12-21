@@ -11,10 +11,10 @@ ROUTER = {
         "routine computer use, casual conversation, and non-engineering writing."
     ),
     "display_name": "Servotab",
-    "short_description": "Risk-scaled engineering",
+    "short_description": "Code rigor without the drag",
     "default_prompt": (
-        "Use $servotab to deliver the complete engineering outcome with proportional method "
-        "and execution strategy where consequential choices remain, then verify with fresh, risk-matched evidence."
+        "Use $servotab to complete my request. Keep clear edits direct, "
+        "check what else could break, and show what you verified."
     ),
     "implicit": True,
 }

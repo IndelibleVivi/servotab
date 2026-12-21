@@ -5,7 +5,9 @@ English | [简体中文](README.zh-CN.md)
 [![Validate](https://github.com/IndelibleVivi/servotab/actions/workflows/validate.yml/badge.svg)](https://github.com/IndelibleVivi/servotab/actions/workflows/validate.yml)
 [![License: layered](https://img.shields.io/badge/license-SUL--1.0%20%2B%20CC%20BY--NC--SA%204.0-blue.svg)](LICENSING.md)
 
-Servotab is an independent, community-maintained engineering-method plugin for Codex. Clear changes stay direct. Stronger method appears only when risk, scope, or uncertainty warrants it. Fresh evidence closes the actual outcome.
+Servotab is an independent, community-maintained plugin that helps Codex plan, implement, debug, and review changes.
+
+A typo in a timeout message calls for a quick edit. Shorten the timeout itself and a retry could start while the first request is still running. Servotab helps Codex trace both requests and check for duplicate writes.
 
 > Method as exponent, not machinery.
 
@@ -90,10 +92,16 @@ If the host lists the skill but regularly misses relevant requests, you can add 
 
 ## Use
 
-For ordinary work, ask directly:
+Describe the task in your own words, or start with `$servotab` to call Servotab directly.
 
 ```text
 Fix the mobile message-bubble shift, identify the root cause, implement the repair, and verify the affected behavior.
+```
+
+For a first look in a Git repository, try the review prompt from the [0.7.2 source candidate](plugins/servotab/plugin.json).
+
+```text
+Use $review to check my diff, or the latest commit if the working tree is clean. Report only bugs you can demonstrate.
 ```
 
 The router may keep a clear, reversible change direct or read one relevant method when the work carries material pressure. It does not manufacture a plan, worktree, test ritual, subagent, or second review merely because those mechanisms exist. Before deep work it also settles responsibility: a bounded, noisy, or otherwise substantial lane can go to one worker, explicit solo requests stay in the main session, and trivial work or frequent cross-owner decisions are not split for coordination benefit. Coupling alone never forces the main session; the coupled parts of one responsibility simply stay together in whichever single lane owns them.
@@ -102,11 +110,7 @@ Release `0.7.0` extends `plan` to form and maintain execution strategy: a settle
 
 This Plan upgrade shipped in 0.7.0. Its first bounded live comparison accepted all six candidate attempts and five of six baseline attempts; one baseline recovery omitted unknown historical publication state. This small synthetic study does not establish general effectiveness or an efficiency gain, and full behavioral acceptance remains open. See the [specification](docs/specs/plan-strategy.md), [current implementation plan](docs/plans/plan-strategy.md) and [scenario coverage](evals/plan-strategy.md).
 
-Invoke a method explicitly when you want precise control:
-
-```text
-$review inspect the current dirty diff and report only verified, actionable P0-P2 findings.
-```
+You can also pick a specific method for a regression or an approved spec.
 
 ```text
 $tdd establish strict red-green evidence for this stale-cursor regression.
