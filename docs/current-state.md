@@ -1,10 +1,16 @@
 # Servotab release state
 
-## Source candidate — 0.7.2
+## Current release — 0.7.2 (2026-12-21)
 
-The [plugin listing](../plugins/servotab/plugin.json) and [router menu](../plugins/servotab/skills/servotab/agents/openai.yaml) use “Code rigor without the drag”. The first starter reviews the latest commit on a clean working tree. The other two cover failed checks and implementation. The candidate uses the 0.7.1 routing criteria, method bodies and evaluation pack. The effect on discovery and first use is unmeasured.
+[Servotab 0.7.2](https://github.com/IndelibleVivi/servotab/releases/tag/v0.7.2) became GitHub Latest on December 21, 2026 at 12:33 UTC. The tag points to `4bf6a3a7a3f50f0289d5869092bfa0f1c8f3cc5d`, the merge of [PR #63](https://github.com/IndelibleVivi/servotab/pull/63). All seven jobs passed in [main CI](https://github.com/IndelibleVivi/servotab/actions/runs/50798383479).
 
-## Current release — 0.7.1 (2026-12-18)
+The local build, main CI, draft and public downloads matched for both ZIPs, `SHA256SUMS` and `release-receipt.json`. The 70-file plugin ZIP is 337,697 bytes. Its SHA-256 is `bb340625f69ce5cbc21670182933dfac7badd120b868cd4a7760588ca47bf05b`.
+
+The [plugin listing](../plugins/servotab/plugin.json) and [router menu](../plugins/servotab/skills/servotab/agents/openai.yaml) use “Code rigor without the drag”. The first starter reviews the latest commit on a clean working tree. The other two cover failed checks and implementation. The release uses the 0.7.1 routing criteria, method bodies and evaluation pack. The effect on discovery and first use is unmeasured.
+
+The [Directory listing](https://chatgpt.com/plugins/plugins_6a952d7c729c819196646fda7ec9ad94) showed 0.7.1 with all thirteen skills on December 21, 2026. See the [release notes](releases/0.7.2.md) and [deployment record](#website-and-infrastructure).
+
+## Previous release — 0.7.1 (2026-12-18)
 
 [Servotab 0.7.1](https://github.com/IndelibleVivi/servotab/releases/tag/v0.7.1)
 became GitHub Latest on December 18 at 05:58 UTC. The tag resolves to
@@ -31,8 +37,8 @@ behavioral acceptance and receipt-bound Incorporate semantic review remain open.
 
 The [public Directory listing](https://chatgpt.com/plugins/plugins_6a952d7c729c819196646fda7ec9ad94)
 showed `0.7.1` by Yifei Fang with all thirteen skills on December 18.
-The [production site](https://servotab.com/docs/) offers both installation routes
-for 0.7.1 and links all twelve methods to `v0.7.1`. See the [deployment record](#website-and-infrastructure).
+The [production site](https://servotab.com/docs/) then offered both installation routes
+for 0.7.1 and linked all twelve methods to `v0.7.1`.
 
 ## Router tightening and single-skill host sync candidate (2026-12-18)
 

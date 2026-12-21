@@ -2,6 +2,8 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageIntro from "../components/PageIntro.astro";
 import { PROJECT_LINKS, RELATED_PROJECTS, repoFile, SITE } from "../config";
+
+const promptLabels = ["Review a change", "Fix a failing check", "Implement and test"];
 ---
 
 <BaseLayout
@@ -10,8 +12,8 @@ import { PROJECT_LINKS, RELATED_PROJECTS, repoFile, SITE } from "../config";
 >
   <PageIntro
     index="01 / Docs"
-    title="Method stays subordinate to the work."
-    description="Servotab is a skills-only engineering method layer for Codex. It scales the work to the task's risk while keeping the requested outcome and user authority in view."
+    title="Start with a review."
+    description="Add Servotab and open a fresh Codex task in a Git repository. Try the review prompt on your diff or your latest commit."
   />
 
   <section class="content-band" aria-labelledby="get-started-heading">
@@ -33,33 +35,24 @@ import { PROJECT_LINKS, RELATED_PROJECTS, repoFile, SITE } from "../config";
 cd servotab
 codex plugin marketplace add .
 codex plugin add servotab@personal`}</code></pre>
+            <h3>Check the install.</h3>
+            <pre><code>codex plugin list --marketplace personal</code></pre>
+            <p>
+              Look for <code>servotab@personal</code> marked{" "}
+              <code>installed, enabled</code> at version <code>{SITE.githubReleaseVersion}</code>.{" "}
+              <a href={`${repoFile("README.md")}#tested-compatibility-receipt`}>Compatibility notes</a>
+            </p>
           </article>
-          <article>
-            <span class="rail-label">02 / ask</span>
-            <div class="quickstart-example">
-              <span>ordinary language</span>
-              <p>Fix the stale-cursor regression, identify the violated invariant, repair the canonical source, and run the focused suite.</p>
-            </div>
-            <div class="quickstart-example">
-              <span>precise control</span>
-              <p><code>$review</code> inspect this diff and report only verified, actionable P0–P2 findings.</p>
-            </div>
+          <article id="starter-prompts" aria-labelledby="starter-prompts-title">
+            <span id="starter-prompts-title" class="rail-label">02 / starter prompts</span>
+            {SITE.starterPrompts.map((prompt, index) => (
+              <div class="quickstart-example">
+                <span>{promptLabels[index]}</span>
+                <p>{prompt}</p>
+              </div>
+            ))}
           </article>
         </div>
-
-        <h3>Confirm the current install.</h3>
-        <p>
-          Open a fresh Codex task or process after installation, then read back the
-          configured marketplace package instead of assuming the active process refreshed:
-        </p>
-        <pre><code>codex plugin list --marketplace personal</code></pre>
-        <p>
-          The receipt should show <code>servotab@personal</code> as{" "}
-          <code>installed, enabled</code> at version <code>{SITE.githubReleaseVersion}</code>. On
-          2026-08-31 this source-checkout route and fresh-process router discovery were
-          verified on macOS with <code>codex-cli 0.147.0</code>. That is an observed
-          compatibility receipt, not a guessed minimum-version guarantee.
-        </p>
 
         <h3>One implicit router. Twelve explicit shortcuts.</h3>
         <p>

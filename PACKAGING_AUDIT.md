@@ -1,4 +1,4 @@
-# Packaging audit — Servotab 0.7.2 source candidate
+# Packaging audit — Servotab 0.7.2
 
 This maintainer audit covers source and package consistency. The CI run and `release-receipt.json` identify the exact revision. Live behavior and publication records appear in [current state](docs/current-state.md).
 
@@ -20,7 +20,7 @@ Regressions cover the previously accepted malformed SVG/PNG inputs, metadata amb
 
 Disposable release-test repositories disable automatic Git maintenance so detached maintenance cannot race their temporary-directory cleanup. The archive rejection and reproducibility assertions remain unchanged.
 
-The 0.7.2 candidate carries the 0.7.1 evidence pack of thirty-one behavior cases. Twenty-seven declare non-empty human-review requirements, with seventy activation seeds and twenty adversarial controls. Since 0.7.0, one behavior case, seven activation seeds, and one adversarial control were added. `archive-retention-boundary` checks an exact copy edit and rejects a premature retention policy while leaving progress and the legacy-archive trade-off to semantic review. The 0.7.0 release added three Plan strategy and two Incorporate cases and refined the Design/Debug judgment contracts. Disposable Git regressions establish removal/recovery mechanisms separately. Rehearsal file assertions, fixture controls, and Git tests do not establish target-agent behavior or general method effectiveness.
+The 0.7.2 release carries the 0.7.1 evidence pack of thirty-one behavior cases. Twenty-seven declare non-empty human-review requirements, with seventy activation seeds and twenty adversarial controls. Since 0.7.0, one behavior case, seven activation seeds, and one adversarial control were added. `archive-retention-boundary` checks an exact copy edit and rejects a premature retention policy while leaving progress and the legacy-archive trade-off to semantic review. The 0.7.0 release added three Plan strategy and two Incorporate cases and refined the Design/Debug judgment contracts. Disposable Git regressions establish removal/recovery mechanisms separately. Rehearsal file assertions, fixture controls, and Git tests do not establish target-agent behavior or general method effectiveness.
 
 ## Run the gate
 
@@ -45,8 +45,8 @@ The plugin ZIP contains only `servotab/` and the exact manifest payload; the sou
 
 The builder reads a clean Git commit, refuses unsafe/nonregular archived members and refuses output overwrites. It does not create a tag, GitHub release, directory submission, installation, or deployment. Final release and host acceptance follow [Releasing](docs/releasing.md) and [current state](docs/current-state.md). Standalone Field Lab and real target-model outcomes remain separate observations; unrun checks must not be described as passed.
 
-The [0.7.1 release](https://github.com/IndelibleVivi/servotab/releases/tag/v0.7.1) binds all four artifacts to merge commit `bba244150462e71de957c48e6a04bc6c89f6a7f0`. Local, CI, draft and public copies matched byte for byte.
+The [0.7.2 release](https://github.com/IndelibleVivi/servotab/releases/tag/v0.7.2) binds all four artifacts to merge commit `4bf6a3a7a3f50f0289d5869092bfa0f1c8f3cc5d`. The local build, [main CI](https://github.com/IndelibleVivi/servotab/actions/runs/50798383479), draft and public copies matched byte for byte. Compared with 0.7.1, the two plugin manifests and the router’s `agents/openai.yaml` account for all three changed files in the plugin ZIP.
 
 ## Retained history and rights
 
-The [0.5 audit at its historical snapshot](https://github.com/IndelibleVivi/servotab/blob/04552977d5f6262c4f625fe71bd28090c056f1d0/PACKAGING_AUDIT.md) retains earlier archive, migration, and provenance observations. The fixed-ref Superpowers text comparison at `fe2ec57` was not rerun for 0.7.1 and is not a provenance certificate for this release. Original code/documentation licenses, package-local notices, third-party attribution, and the separate identity-asset boundary are unchanged. See [Licensing](LICENSING.md) and [Third-party notices](THIRD_PARTY_NOTICES.md).
+The [0.5 audit at its historical snapshot](https://github.com/IndelibleVivi/servotab/blob/04552977d5f6262c4f625fe71bd28090c056f1d0/PACKAGING_AUDIT.md) retains earlier archive, migration, and provenance observations. The fixed-ref Superpowers text comparison at `fe2ec57` was not rerun for 0.7.2 and is not a provenance certificate for this release. Original code/documentation licenses, package-local notices, third-party attribution, and the separate identity-asset boundary are unchanged. See [Licensing](LICENSING.md) and [Third-party notices](THIRD_PARTY_NOTICES.md).

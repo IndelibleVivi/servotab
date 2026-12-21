@@ -8,16 +8,15 @@ import { methods } from "../data/methods";
 <BaseLayout>
   <section class="home-hero shell">
     <div class="hero-copy">
-      <p class="category">Engineering method layer for Codex.</p>
+      <p class="category">{SITE.subtitle}</p>
       <h1>Method as exponent. <span>Not machinery.</span></h1>
       <p class="lede">
-        Servotab changes how Codex plans, builds, debugs, reviews, and verifies
-        engineering work. Clear changes stay direct. Higher-risk work receives
-        stronger method and fresh evidence.
+        Ask Codex to review a diff, fix a failing check, or build a change.
+        Servotab keeps small edits simple and helps Codex test what could break.
       </p>
       <div class="hero-actions">
         <a class="action action-primary" href={PROJECT_LINKS.pluginDirectory}>Open official listing</a>
-        <a class="action action-secondary" href="/methods/">Explore methods</a>
+        <a class="action action-secondary" href="/docs/#starter-prompts">Try a prompt</a>
       </div>
     </div>
     <MethodMotion />
@@ -27,45 +26,42 @@ import { methods } from "../data/methods";
     <div class="section-lead">
       <p class="section-index">01 / Two paths</p>
       <div>
-        <h2 id="two-paths-heading">Direct when clear. Deliberate when risk demands it.</h2>
-        <p class="lede">
-          The work determines how much method it needs.
-        </p>
+        <h2 id="two-paths-heading">What can one second change?</h2>
+        <p class="lede">Both edits fit on one line. Each needs a different check.</p>
       </div>
     </div>
 
     <div class="path-grid">
       <article class="path-item">
-        <span class="path-number">path / direct</span>
+        <span class="path-number">timeout / message</span>
         <span class="path-accent" aria-hidden="true"></span>
-        <h3>Clear local change</h3>
+        <h3>Fix the typo.</h3>
         <p>
-          A bounded, reversible edit stays on the shortest useful path: inspect
-          the relevant source, make the change, run the focused check, and close.
+          Change “timout” to “timeout” in the error message.
+          Trigger a timeout and check what the user sees.
         </p>
       </article>
       <article class="path-item">
-        <span class="path-number">path / method</span>
+        <span class="path-number">timeout / duration</span>
         <span class="path-accent" aria-hidden="true"></span>
-        <h3>Change with real risk</h3>
+        <h3>Cut one second.</h3>
         <p>
-          A selected method adds the planning, diagnosis, isolation, review, or
-          verification the task genuinely needs—bounded to the real risk.
+          Lower the timeout from five seconds to four. A retry could start
+          while the first request is still running. Trace both requests
+          and check for duplicate writes.
         </p>
       </article>
     </div>
 
     <div class="task-example">
-      <p class="section-index">Example / ordinary language</p>
+      <p class="section-index">Ask Codex</p>
       <div>
         <blockquote>
-          “Fix the stale-cursor regression. Reproduce the failing test, identify the
-          violated invariant, repair the canonical source, and run the focused suite.”
+          “Could a slow checkout create the same order twice? Show me a test.”
         </blockquote>
         <p>
-          Servotab keeps the outcome and evidence in charge. It can attach
-          debugging and verification method where the unexplained failure requires it,
-          without turning the task into a fixed workflow.
+          A useful test delays the first response until the retry starts,
+          then counts how many orders were saved.
         </p>
       </div>
     </div>
@@ -93,12 +89,11 @@ import { methods } from "../data/methods";
   <section class="shell" aria-labelledby="methods-preview-heading">
     <div class="method-preview">
       <div>
-        <h2 id="methods-preview-heading">A small method, placed precisely.</h2>
+        <h2 id="methods-preview-heading">Choose a method directly.</h2>
         <p>
-          In GitHub release <code>{SITE.githubReleaseVersion}</code>, the router covers
-          local scripts, startup hooks and services outside Git. Ask it to diagnose a
-          failing hook in your own words, or use <code>$debug</code> to choose a
-          method directly.
+          Describe the task in your own words or start with <code>$servotab</code>.
+          For a specific job, try <code>$debug</code> on a failing startup hook
+          or <code>$review</code> on your latest commit.
         </p>
         <div class="method-line" aria-label="Servotab methods">
           {methods.map((method) => <span>{method.name}</span>)}
