@@ -16,7 +16,7 @@ The builder refuses a dirty index/worktree, untracked source, unsafe archived fi
 
 Four outputs are required: `servotab-VERSION-plugin.zip`, `servotab-VERSION-source.zip`, `release-receipt.json`, and `SHA256SUMS`. The plugin ZIP has exactly the manifest-owned payload under `servotab/`; the source ZIP includes the marketplace and maintainer files under a versioned root. ZIP entries have fixed timestamps, sorted paths, normalized tracked executable modes, and no compression-version variability.
 
-CI's `release-artifacts` job runs only after the five existing required validation jobs pass on that push. Download its four-file artifact for the exact intended commit. A PR-head artifact does not become a merge-commit artifact: after merging, obtain the successful main run's artifacts or rebuild at the exact merge commit. The receipt's source SHA must match the release target. Checksums alone do not authenticate the source.
+On a push, CI builds `release-artifacts` after the public-tree audit, site build, three Python matrix jobs and Windows sync check pass. Download its four-file artifact for the exact intended commit. A PR-head artifact does not become a merge-commit artifact: after merging, obtain the successful main run's artifacts or rebuild at the exact merge commit. The receipt's source SHA must match the release target. Checksums alone do not authenticate the source.
 
 ## Create a draft
 

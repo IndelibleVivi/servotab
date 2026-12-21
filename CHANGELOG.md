@@ -1,6 +1,8 @@
 # Changelog
 
-## 0.7.2 — unreleased
+## 0.7.2 — published 2026-12-21
+
+[GitHub published 0.7.2](https://github.com/IndelibleVivi/servotab/releases/tag/v0.7.2) from [`4bf6a3a`](https://github.com/IndelibleVivi/servotab/commit/4bf6a3a7a3f50f0289d5869092bfa0f1c8f3cc5d). See the [release notes](docs/releases/0.7.2.md) for the three starters and installation instructions.
 
 - Give the plugin and its router the subtitle “Code rigor without the drag”. Describe the difference between editing a timeout message and changing the timeout itself.
 - Expand discovery terms and replace the starter prompts with a diff or commit review, a failing check to diagnose and repair, and a change to implement and test.

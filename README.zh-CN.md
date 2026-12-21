@@ -11,7 +11,7 @@ Servotab 是一款由社区独立维护的 Codex 插件，帮助 Codex 规划和
 
 > Method as exponent, not machinery.
 
-**[GitHub 0.7.1](https://github.com/IndelibleVivi/servotab/releases/tag/v0.7.1)** 把工程入口扩展到 Git 仓库外的脚本、配置、启动钩子、自动化和服务。一项请求里既有明确的小改，又有待定的决策时，可以先完成独立的小改。见[发布说明](docs/releases/0.7.1.md)。
+**[GitHub 0.7.2](https://github.com/IndelibleVivi/servotab/releases/tag/v0.7.2)** 提供三条起手提示，可以审查当前改动或最近一次提交、排查并修复检查失败、实现改动并验证。见[发布说明](docs/releases/0.7.2.md)。
 
 [OpenAI 插件目录](https://chatgpt.com/plugins/plugins_6a952d7c729c819196646fda7ec9ad94) 已上线 **0.7.1**，开发者为 Yifei Fang，共 13 个技能。各渠道的发布记录见[当前状态](docs/current-state.md)。
 
@@ -40,10 +40,10 @@ Release `0.6.5` 把同一条 complete-outcome 主线继续推进到执行阶段�
 
 在 ChatGPT 打开 [Servotab 官方 listing](https://chatgpt.com/plugins/plugins_6a952d7c729c819196646fda7ec9ad94)，即可添加已公开上线的 plugin。
 
-通过仓库市场查看或安装 0.7.1 时，在终端运行以下命令。
+通过仓库市场查看或安装 0.7.2 时，在终端运行以下命令。
 
 ```bash
-git clone --branch v0.7.1 --depth 1 https://github.com/IndelibleVivi/servotab.git
+git clone --branch v0.7.2 --depth 1 https://github.com/IndelibleVivi/servotab.git
 cd servotab
 codex plugin marketplace add .
 codex plugin add servotab@personal
@@ -57,10 +57,10 @@ codex plugin add servotab@personal
 codex plugin list --marketplace personal
 ```
 
-安装 `0.7.1` 后，在输出中查找这一行。
+安装 `0.7.2` 后，在输出中查找这一行。
 
 ```text
-servotab@personal  installed, enabled  0.7.1
+servotab@personal  installed, enabled  0.7.2
 ```
 
 如果本机同时有 `jq` 与 `rg`，可以进一步检查 fresh-process prompt input：
@@ -79,7 +79,7 @@ codex debug prompt-input "Check Servotab discovery." \
 
 ### 文件式宿主的单入口用法
 
-支持从文件夹发现技能的宿主可以使用 `v0.7.1` 中生成的 `servotab` router。目录结构已对照发布包核验，Codex 之外客户端的发现和调用仍待实测。
+支持从文件夹发现技能的宿主可以使用 `v0.7.2` 中生成的 `servotab` router。目录结构已对照发布包核验，Codex 之外客户端的发现和调用仍待实测。
 
 1. 从 `plugins/servotab/skills/servotab/` 复制 `SKILL.md` 和整个 `references/` 到名为 `servotab/` 的 skill 目录，一并带上同一版本 `plugins/servotab/` 下的 `LICENSE` 和 `NOTICE.md`。这个目录包含一个入口和十二份方法。Router 按 reference 中给它的路径继续读。
 2. 把这一个目录放到宿主的 skill 发现路径下。如果之前同步了整棵 Servotab skill tree，将同步范围改为这里的单入口目录。本机 Claude Code 可以用项目内的 `.claude/skills/servotab/`，或个人目录 `~/.claude/skills/servotab/`。在宿主的 skill 菜单确认 `/servotab` 可见。[Claude Code skills 文档](https://code.claude.com/docs/en/skills)。
@@ -96,7 +96,7 @@ codex debug prompt-input "Check Servotab discovery." \
 修复移动端输入时消息气泡上移的问题，找到根因后直接实现并验证。
 ```
 
-第一次在 Git 仓库里试用，可以用 [0.7.2 源码候选版](plugins/servotab/plugin.json) 的审查提示。
+第一次在 Git 仓库里试用，可以用[插件清单](plugins/servotab/plugin.json)里的审查提示。
 
 ```text
 用 $review 检查我的改动。如果工作区干净，就检查最近一次提交。只报告能给出证据的 bug。
@@ -140,7 +140,7 @@ $worktree 盘点这个 repo 的 worktrees，建议哪些保留或收起；现在
 
 ## Method set
 
-Servotab `0.7.1` 包含 1 个隐式入口和 12 个显式方法，沿用 `0.7.0` 的 13 个技能名。
+Servotab `0.7.2` 包含 1 个隐式入口和 12 个显式方法，沿用 `0.7.1` 的 13 个技能名。
 
 | Skill | Activation | 用途 |
 |---|---|---|
@@ -185,9 +185,9 @@ PACK_MANIFEST.json                            exact derived payload identity
 
 `methods/*.md` 是 12 个 method bodies 的唯一 canonical source；`scripts/skill_catalog.py` 是 names、descriptions、invocation 与 skill-icon source metadata 的 catalog。`plugins/servotab/skills/**` 是 generated projection，不要直接修改。Root `assets/` 保存 canonical identity assets 与十二枚 method glyph sources；generator 会把每个 skill 的透明 SVG / 400px PNG，以及 manifest 需要的 `composer-icon.png` 与 `logo.png` 投影进 plugin package。Paper-backed icon fallback 保留在 canonical assets 中，不进入默认 runtime payload。
 
-`v0.7.1` 的发布回执把 70 个插件文件绑定到对应的源码提交。本地构建、主线 CI 产物、草稿下载和公开下载逐字节一致。插件目录单独显示版本，未提供包摘要。
+`v0.7.2` 的发布回执把 70 个插件文件绑定到对应的源码提交。本地构建、主线 CI 产物、草稿下载和公开下载逐字节一致。插件目录单独显示版本，未提供包摘要。
 
-0.7.1 的源码评测集有 31 个用例，其中 27 个要求人工评审，另有 70 条激活提示与 20 个反向对照。`archive-retention-boundary` 检查文案是否按要求修改，同时为已有笔记保留待定的过期策略。此前四次对照中，模型遇到开放任务时漏掉了外部取材。新版的自然触发和取材效果仍待实测。
+0.7.2 的源码评测集有 31 个用例，其中 27 个要求人工评审，另有 70 条激活提示与 20 个反向对照。`archive-retention-boundary` 检查文案是否按要求修改，同时为已有笔记保留待定的过期策略。此前四次对照中，模型遇到开放任务时漏掉了外部取材。新版的自然触发和取材效果仍待实测。
 
 以下路径各有不同责任：
 
@@ -243,7 +243,7 @@ npm run build
 
 ## 发布产物与验证边界
 
-[Servotab 0.7.1 GitHub Release](https://github.com/IndelibleVivi/servotab/releases/tag/v0.7.1) 提供仓库市场使用的 `servotab-0.7.1-source.zip` 和仅含 70 个插件文件的 `servotab-0.7.1-plugin.zip`。安装和目录更新分别进行。
+[Servotab 0.7.2 GitHub Release](https://github.com/IndelibleVivi/servotab/releases/tag/v0.7.2) 提供仓库市场使用的 `servotab-0.7.2-source.zip` 和仅含 70 个插件文件的 `servotab-0.7.2-plugin.zip`。安装和目录更新分别进行。
 
 `release-receipt.json` 将两个 ZIP 绑定到同一源码 commit、tree 与包 manifest；`SHA256SUMS` 覆盖两个 ZIP 和 receipt。摘要只能核对一致性，不能单独认证发布者身份，仍需检查 GitHub 来源。完整操作见 [Releasing](docs/releasing.md)。
 

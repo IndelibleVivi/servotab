@@ -11,7 +11,7 @@ A typo in a timeout message calls for a quick edit. Shorten the timeout itself a
 
 > Method as exponent, not machinery.
 
-**[GitHub release 0.7.1](https://github.com/IndelibleVivi/servotab/releases/tag/v0.7.1)** covers engineering tasks outside Git, including local scripts, configuration, startup hooks, automation and services. A clear edit can proceed while a separate decision stays open. See the [release notes](docs/releases/0.7.1.md).
+**[GitHub release 0.7.2](https://github.com/IndelibleVivi/servotab/releases/tag/v0.7.2)** introduces three starter prompts. Review your diff or latest commit, find and fix a failing check, or implement and test a change. See the [release notes](docs/releases/0.7.2.md).
 
 The [OpenAI Plugins Directory](https://chatgpt.com/plugins/plugins_6a952d7c729c819196646fda7ec9ad94) lists **0.7.1** by Yifei Fang with all thirteen skills. See [current state](docs/current-state.md) for publication records.
 
@@ -40,10 +40,10 @@ For substantial open decisions about product behavior, interaction, visuals, arc
 
 Open the [official Servotab listing](https://chatgpt.com/plugins/plugins_6a952d7c729c819196646fda7ec9ad94) in ChatGPT to add the publicly available plugin.
 
-To inspect or install the tagged 0.7.1 package through the repository marketplace, run the following commands in a terminal.
+To inspect or install the tagged 0.7.2 package through the repository marketplace, run the following commands in a terminal.
 
 ```bash
-git clone --branch v0.7.1 --depth 1 https://github.com/IndelibleVivi/servotab.git
+git clone --branch v0.7.2 --depth 1 https://github.com/IndelibleVivi/servotab.git
 cd servotab
 codex plugin marketplace add .
 codex plugin add servotab@personal
@@ -57,10 +57,10 @@ Open a fresh Codex task or process after installation so skill discovery is rebu
 codex plugin list --marketplace personal
 ```
 
-For the `0.7.1` checkout, look for this entry in the output.
+For the `0.7.2` checkout, look for this entry in the output.
 
 ```text
-servotab@personal  installed, enabled  0.7.1
+servotab@personal  installed, enabled  0.7.2
 ```
 
 For a machine-readable discovery check on a system with `jq` and `rg`:
@@ -81,7 +81,7 @@ The public Directory displays a version and skill inventory. Verify your install
 
 ### Single-skill layout for file-based hosts
 
-For a host that discovers skill folders, use the generated `servotab` router from `v0.7.1`. The folder layout has been checked against the release files. Discovery and invocation outside Codex still need testing on a running client.
+For a host that discovers skill folders, use the generated `servotab` router from `v0.7.2`. The folder layout has been checked against the release files. Discovery and invocation outside Codex still need testing on a running client.
 
 1. Copy `SKILL.md` and the entire `references/` directory from `plugins/servotab/skills/servotab/` into a `servotab/` skill folder. Include `LICENSE` and `NOTICE.md` from `plugins/servotab/` at the same revision. This provides one entry point and all twelve methods. The router follows the router-side paths in the references.
 2. Place that single directory where the host discovers skills. If you already sync the whole Servotab skill tree, select only this router layout in the sync. In local Claude Code, use `.claude/skills/servotab/` for a project or `~/.claude/skills/servotab/` for personal use. Confirm `/servotab` appears in the host's skill menu. [Claude Code skills documentation](https://code.claude.com/docs/en/skills).
@@ -98,7 +98,7 @@ Describe the task in your own words, or start with `$servotab` to call Servotab 
 Fix the mobile message-bubble shift, identify the root cause, implement the repair, and verify the affected behavior.
 ```
 
-For a first look in a Git repository, try the review prompt from the [0.7.2 source candidate](plugins/servotab/plugin.json).
+For a first look in a Git repository, try the review prompt from the [plugin manifest](plugins/servotab/plugin.json).
 
 ```text
 Use $review to check my diff, or the latest commit if the working tree is clean. Report only bugs you can demonstrate.
@@ -142,7 +142,7 @@ Calling `$worktree` does not request a new checkout. Parking can remove an inact
 
 ## Method set
 
-Servotab `0.7.1` contains one implicit router and twelve explicit methods. These thirteen skills use the same names as `0.7.0`.
+Servotab `0.7.2` contains one implicit router and twelve explicit methods. These thirteen skills use the same names as `0.7.1`.
 
 | Skill | Activation | Purpose |
 |---|---|---|
@@ -197,9 +197,9 @@ Other surfaces have separate jobs:
 
 ## Evidence and claim boundaries
 
-The `v0.7.1` receipt binds the 70-file plugin to its source revision. The local build, main CI artifact, draft and public downloads matched byte for byte. The Directory lists its own version and provides no package digest.
+The `v0.7.2` receipt binds the 70-file plugin to its source revision. The local build, main CI artifact, draft and public downloads matched byte for byte. The Directory lists its own version and provides no package digest.
 
-The 0.7.1 source pack contains 31 cases, 27 requiring human review, 70 activation prompts and 20 adversarial controls. `archive-retention-boundary` checks that a copy edit lands while the retention policy for existing notes stays open. An earlier four-run comparison missed external discovery on an open task. Live routing and discovery with this revision still need testing.
+The 0.7.2 source pack contains 31 cases, 27 requiring human review, 70 activation prompts and 20 adversarial controls. `archive-retention-boundary` checks that a copy edit lands while the retention policy for existing notes stays open. An earlier four-run comparison missed external discovery on an open task. Live routing and discovery with this revision still need testing.
 
 Maintainers with the standalone `fieldlab` CLI may inspect the source-owned subject pack without invoking a target model:
 
@@ -237,7 +237,7 @@ automatically.
 
 ## Release artifacts
 
-The [Servotab 0.7.1 GitHub release](https://github.com/IndelibleVivi/servotab/releases/tag/v0.7.1) provides `servotab-0.7.1-source.zip` for the repository marketplace and `servotab-0.7.1-plugin.zip` for the 70-file plugin payload. Installation and Directory updates are separate steps.
+The [Servotab 0.7.2 GitHub release](https://github.com/IndelibleVivi/servotab/releases/tag/v0.7.2) provides `servotab-0.7.2-source.zip` for the repository marketplace and `servotab-0.7.2-plugin.zip` for the 70-file plugin payload. Installation and Directory updates are separate steps.
 
 `release-receipt.json` binds both archives to one source commit/tree and the package manifest. `SHA256SUMS` covers both ZIPs and the receipt. Checksums establish consistency, not publisher authentication. Verify the release source and GitHub provenance as well. Maintainer preparation and draft/publish steps are in [Releasing](docs/releasing.md).
 
